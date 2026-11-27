@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useSyncExternalStore } from 'react'
-import { usePathname } from 'next/navigation'
-import { CONSENT_COOKIE, consentimientoGoogle, medirGoogle } from './google-analytics'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { CONSENT_COOKIE, consentimientoGoogle, esLandingSerieAsi, medirGoogle } from './google-analytics'
 
 const TEXTOS: Record<string, { texto: string; aceptar: string; rechazar: string; privacidad: string }> = {
   es: { texto: '¿Permites cookies opcionales de Google Analytics para medir las visitas y el recorrido hasta el registro? No enviamos tus correos ni documentos.', aceptar: 'Permitir analítica', rechazar: 'Rechazar', privacidad: 'Privacidad' },
@@ -14,6 +14,8 @@ const TEXTOS: Record<string, { texto: string; aceptar: string; rechazar: string;
 
 export function GoogleAcquisition({ locale, app = false }: { locale: string; app?: boolean }) {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const serieAsi = esLandingSerieAsi(pathname, searchParams.get('utm_content'))
   const preguntar = useSyncExternalStore(
     (actualizar) => {
       window.addEventListener('ragfly-analytics-consent', actualizar)
@@ -22,7 +24,7 @@ export function GoogleAcquisition({ locale, app = false }: { locale: string; app
     () => ['ragfly.ai', 'www.ragfly.ai', 'app.ragfly.ai'].includes(window.location.hostname) && !consentimientoGoogle(),
     () => false,
   )
-  const publica = !app || pathname === '/login' || pathname === '/auth/callback'
+  const publica = !serieAsi && (!app || pathname === '/login' || pathname === '/auth/callback')
   useEffect(() => {
     if (!publica) return
     medirGoogle('page_view')

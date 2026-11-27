@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Inter, Zalando_Sans, Zalando_Sans_Expanded, Montserrat_Alternates } from "next/font/google";
 import { GoogleAcquisition } from '../lib/GoogleAcquisition'
@@ -218,7 +219,9 @@ export default async function RootLayout({
         </NextIntlClientProvider>
         {/* Medición sin cookies (Vercel Web Analytics): visitas, origen y utm_* de los avisos. No guarda identificadores en el navegador. */}
         <Analytics />
-        <GoogleAcquisition locale={locale} />
+        <Suspense fallback={null}>
+          <GoogleAcquisition locale={locale} />
+        </Suspense>
       </body>
     </html>
   );

@@ -10,7 +10,7 @@ import type { Locale } from '../../i18n/config'
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.ragfly.ai'
 const CLAVES_UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 
-export function FormularioAlta({ id = 'signup', locale }: { id?: string; locale: Locale }) {
+export function FormularioAlta({ id = 'signup', locale, compacto = false }: { id?: string; locale: Locale; compacto?: boolean }) {
   const t = PRE_REGISTRATION[locale]
   const [correo, setCorreo] = useState('')
   const [acepta, setAcepta] = useState(false)
@@ -45,8 +45,8 @@ export function FormularioAlta({ id = 'signup', locale }: { id?: string; locale:
 
   return (
     <div id={id} className="scroll-mt-6 w-full rounded-2xl border border-slm-brand-light bg-slm-light p-5 md:p-6 font-helvetica-neue">
-      <h2 className="text-xl font-medium tracking-tight text-slm-dark">{t.title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-slm-gray">{t.description}</p>
+      <h2 className={compacto ? 'sr-only' : 'text-xl font-medium tracking-tight text-slm-dark'}>{t.title}</h2>
+      {!compacto && <p className="mt-2 text-sm leading-relaxed text-slm-gray">{t.description}</p>}
       {estado === 'saved' ? (
         <div role="status" className="mt-5">
           <p className="font-medium text-slm-brand-dark">{t.success}</p>
@@ -54,7 +54,7 @@ export function FormularioAlta({ id = 'signup', locale }: { id?: string; locale:
           <button type="button" onClick={() => setEstado('idle')} className="mt-4 text-sm text-slm-brand underline">{t.resend}</button>
         </div>
       ) : (
-        <form onSubmit={enviar} className="mt-5 flex flex-col gap-3">
+        <form onSubmit={enviar} className={`flex flex-col gap-3 ${compacto ? '' : 'mt-5'}`}>
           <label htmlFor={`${id}-correo`} className="sr-only">{t.email}</label>
           <input id={`${id}-correo`} type="email" required autoComplete="email" maxLength={254}
             placeholder={t.email} value={correo} onChange={e => setCorreo(e.target.value)}
@@ -71,6 +71,7 @@ export function FormularioAlta({ id = 'signup', locale }: { id?: string; locale:
           {estado === 'error' && <p role="alert" className="text-sm text-red-700">{t.error}</p>}
         </form>
       )}
+      {compacto && estado !== 'saved' && <p className="mt-3 text-sm leading-relaxed text-slm-gray">{t.description}</p>}
       <p className="mt-4 text-xs leading-relaxed text-slm-gray">{t.free}</p>
     </div>
   )

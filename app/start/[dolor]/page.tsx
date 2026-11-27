@@ -1,5 +1,6 @@
 import { Marca } from '../../../components/Marca'
 import type { Metadata } from 'next'
+import { esLandingSerieAsi } from '../../../lib/google-analytics'
 import { cargarMensajeMarketing } from '../../../lib/mensajes-marketing'
 import { TituloMarketing } from '../../../components/apertura/TituloMarketing'
 import Image from 'next/image'
@@ -69,6 +70,7 @@ export default async function PaginaDolor({ params, searchParams }: { params: Pr
   if (!PUBLICADA && ES_PRODUCCION) notFound()
 
   const query = await searchParams
+  const serieAsi = esLandingSerieAsi(`/start/${dolor}`, query.utm_content)
   const locale = await idioma()
   const mensaje = await cargarMensajeMarketing(query.utm_content, locale)
   const base = p.textos[locale]
@@ -95,29 +97,42 @@ export default async function PaginaDolor({ params, searchParams }: { params: Pr
           </div>
         </div>
       </header>
-      <div className="border-y border-slm-brand-light bg-slm-light px-6 py-3 md:hidden">
-        <p className="font-helvetica-neue text-sm leading-relaxed text-slm-dark">{PRE_REGISTRATION[locale].mobileNotice}</p>
-        <a href="#signup" className="mt-1 inline-flex min-h-9 items-center font-helvetica-neue text-sm font-medium text-slm-brand-dark underline">{PRE_REGISTRATION[locale].submit} →</a>
-      </div>
+      {!serieAsi && (
+        <div className="border-y border-slm-brand-light bg-slm-light px-6 py-3 md:hidden">
+          <p className="font-helvetica-neue text-sm leading-relaxed text-slm-dark">{PRE_REGISTRATION[locale].mobileNotice}</p>
+          <a href="#signup" className="mt-1 inline-flex min-h-9 items-center font-helvetica-neue text-sm font-medium text-slm-brand-dark underline">{PRE_REGISTRATION[locale].submit} →</a>
+        </div>
+      )}
 
       <main>
         {/* 1 · Hero en dos columnas (Víctor, 17-oct): titular y bajada a la izquierda,
             pre-registro por correo a la derecha; en móvil se apilan. */}
-        <section className="px-6 md:px-12 pt-8 pb-12 md:pt-14">
-          <div className="mx-auto grid max-w-[980px] items-start gap-8 md:grid-cols-[minmax(0,1fr)_340px] md:gap-12">
-            <div className="flex min-w-0 flex-col gap-6">
-              <Etiqueta>{c.etiqueta}</Etiqueta>
-              <h1 className="font-helvetica-neue text-4xl md:text-5xl font-medium leading-[1.06] tracking-[-0.035em] text-balance">
+        <section className={`px-6 md:px-12 ${serieAsi ? 'pt-3 pb-8' : 'pt-8 pb-12'} md:pt-14`}>
+          <div className={`mx-auto grid max-w-[980px] items-start ${serieAsi ? 'gap-4' : 'gap-8'} md:grid-cols-[minmax(0,1fr)_340px] md:gap-12`}>
+            <div className={`flex min-w-0 flex-col ${serieAsi ? 'gap-3' : 'gap-6'}`}>
+              {!serieAsi && <Etiqueta>{c.etiqueta}</Etiqueta>}
+              <h1 className={`font-helvetica-neue ${serieAsi ? 'text-3xl' : 'text-4xl'} md:text-5xl font-medium leading-[1.06] tracking-[-0.035em] text-balance`}>
                 {mensaje ? <TituloMarketing fragmentos={mensaje.titulo} /> : t.titulo}
               </h1>
               {/* Con bajada (Víctor, 26-oct): título → bajada → cuerpo del aviso en gris, en lugar de la línea de producto. */}
-              <p className="font-helvetica-neue text-lg md:text-xl leading-relaxed">{mensaje?.bajada ?? mensaje?.cuerpo ?? t.bajada}</p>
-              <p className="font-helvetica-neue text-base md:text-lg leading-relaxed text-slm-gray">{mensaje?.bajada ? mensaje.cuerpo : c.lineaProducto}</p>
-              <p className="font-helvetica-neue text-lg md:text-xl font-medium text-slm-brand-dark">{c.eslogan}</p>
+              <p className="font-helvetica-neue text-lg md:text-xl leading-relaxed">{mensaje?.bajada ?? (serieAsi ? t.bajada : mensaje?.cuerpo ?? t.bajada)}</p>
+              {!serieAsi && <>
+                <p className="font-helvetica-neue text-base md:text-lg leading-relaxed text-slm-gray">{mensaje?.bajada ? mensaje.cuerpo : c.lineaProducto}</p>
+                <p className="font-helvetica-neue text-lg md:text-xl font-medium text-slm-brand-dark">{c.eslogan}</p>
+              </>}
             </div>
-            <FormularioAlta id="signup" locale={locale} />
+            <FormularioAlta id="signup" locale={locale} compacto={serieAsi} />
           </div>
         </section>
+
+        {serieAsi && (
+          <section className={bloque}>
+            <div className="mx-auto max-w-[760px] space-y-4">
+              <p className={`${texto} whitespace-pre-line`}>{mensaje?.cuerpo ?? c.lineaProducto}</p>
+              <p className="font-helvetica-neue text-lg font-medium text-slm-brand-dark">{c.eslogan}</p>
+            </div>
+          </section>
+        )}
 
         {/* 3 · Pilares */}
         <section className={`${bloque} bg-slm-light`}>

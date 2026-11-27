@@ -2,6 +2,13 @@
  * La misma implementación se publica en el sitio y en la app. Nunca captura
  * formularios, documentos, identificadores de usuario, correos ni tokens OAuth.
  */
+const AVISOS_SERIE_ASI = new Set(['asi-chat', 'asi-conectar', 'asi-workspaces', 'asi-secuencia'])
+
+export function esLandingSerieAsi(pathname: string, contenido: string | string[] | null | undefined): boolean {
+  const codigo = Array.isArray(contenido) ? contenido[0] : contenido
+  return pathname === '/start/marketing' && AVISOS_SERIE_ASI.has(codigo?.trim().toLowerCase() ?? '')
+}
+
 export const GA_ID = 'G-GV0Q0RP5WP'
 export const CONSENT_COOKIE = 'ragfly_analytics_consent'
 const HOSTS = ['www.ragfly.ai', 'ragfly.ai', 'app.ragfly.ai']
@@ -29,6 +36,8 @@ export function ubicacionPublica(raw: string): string {
 export function iniciarGoogle(): boolean {
   if (typeof window === 'undefined' || !HOSTS.includes(window.location.hostname) || consentimientoGoogle() !== 'accepted') return false
   try {
+  const ubicacion = new URL(window.location.href)
+  if (esLandingSerieAsi(ubicacion.pathname, ubicacion.searchParams.get('utm_content'))) return false
   if (window.ragflyGaReady) return true
   window.dataLayer = window.dataLayer || []
   window.gtag = function () {

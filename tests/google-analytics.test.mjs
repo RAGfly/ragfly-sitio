@@ -29,3 +29,16 @@ test('successful existing logins never become sign_up; retries of a new registra
  const events=window.dataLayer.map(e=>Array.from(e)).filter(e=>e[0]==='event'&&e[1]==='sign_up'); assert.equal(events.length,1)
  assert.equal(JSON.stringify(events).includes('P1'),false)
 })
+
+test('Series Así landings skip Google even with consent, without disabling other marketing pages', () => {
+ const sent = browser('ragfly_analytics_consent=accepted', 'www.ragfly.ai')
+ for (const piece of ['asi-chat', 'asi-conectar', 'asi-workspaces', 'asi-secuencia']) {
+  window.location.href = `https://www.ragfly.ai/start/marketing?utm_content=${piece}`
+  assert.equal(medirGoogle('page_view'), false)
+  assert.equal(medirGoogle('pre_registration_requested'), false)
+ }
+ assert.equal(sent.length, 0)
+ window.location.href = 'https://www.ragfly.ai/start/marketing?utm_content=i-c3'
+ assert.equal(medirGoogle('page_view'), true)
+ assert.equal(sent.length, 1)
+})
