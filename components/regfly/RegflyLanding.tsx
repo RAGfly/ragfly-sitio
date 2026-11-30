@@ -250,8 +250,7 @@ export function RegflyLanding() {
 
       <Seccion id="planes" eyebrow="Planes" titulo="Desde Free.">
         <p className="text-base md:text-lg text-slm-gray max-w-2xl leading-relaxed">
-          Regulación tiene sus propios planes y cupos, compartidos por toda la organización. Publicaremos los precios en UF más IVA
-          cuando cerremos los planes. Mientras, deja tu correo y te avisamos.
+          Free tiene un cupo personal de consultas. Los planes de pago tendrán cupos compartidos por la organización; sus precios se publicarán en UF más IVA cuando estén disponibles. Mientras, deja tu correo y te avisamos.
         </p>
       </Seccion>
 

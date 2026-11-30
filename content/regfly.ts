@@ -89,7 +89,7 @@ export const FAQ = [
   },
   {
     q: '¿Necesito una cuenta nueva?',
-    a: 'No. REGfly usa tu cuenta RAGfly: mismo inicio de sesión, y el cupo de consultas lo comparte toda tu organización.',
+    a: 'No. REGfly usa tu cuenta RAGfly: mismo inicio de sesión. El cupo Free es personal; en los planes de pago, el cupo se comparte en la organización.',
   },
   {
     q: '¿Qué normas entran a continuación?',
