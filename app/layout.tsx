@@ -8,6 +8,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import "./globals.css";
 import { esHostRegfly, URL_REGFLY } from "../lib/host";
+import { textoRegfly } from "../content/regfly-i18n";
 import { bajadaPlan, cargarCatalogo, cuposPlan, type Catalogo } from "../lib/catalogo-planes";
 
 const inter = Inter({
@@ -49,7 +50,20 @@ const METADATA_REGFLY: Metadata = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  if (esHostRegfly((await headers()).get("host"))) return METADATA_REGFLY;
+  if (esHostRegfly((await headers()).get("host"))) {
+    const locale = await getLocale();
+    return {
+      ...METADATA_REGFLY,
+      title: textoRegfly(locale, "REGfly, by RAGfly — Que tu IA responda con la normativa vigente"),
+      description: textoRegfly(locale, "Normativa chilena vigente, de la ley a la circular de cada regulador, con cita a la norma y al artículo. Simple, vigente y preciso."),
+      openGraph: {
+        ...METADATA_REGFLY.openGraph,
+        locale,
+        title: textoRegfly(locale, "REGfly, by RAGfly — Que tu IA responda con la normativa vigente"),
+        description: textoRegfly(locale, "Nosotros la mantenemos al día. Tú la consultas, con cita a la norma y al artículo."),
+      },
+    };
+  }
   const t = await getTranslations("metadata");
   const locale = await getLocale();
   return {
@@ -169,10 +183,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   if (esHostRegfly((await headers()).get("host"))) {
+    const locale = await getLocale();
+    const messages = await getMessages();
     return (
-      <html lang="es-CL" className={`${inter.variable} ${zalando.variable} ${montserrat.variable} ${zalandoMarketing.variable} h-full antialiased`}>
+      <html lang={locale} className={`${inter.variable} ${zalando.variable} ${montserrat.variable} ${zalandoMarketing.variable} h-full antialiased`}>
         <body className="min-h-full flex flex-col">
-          {children}
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            {children}
+          </NextIntlClientProvider>
           <Analytics />
         </body>
       </html>
