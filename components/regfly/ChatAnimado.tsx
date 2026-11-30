@@ -1,5 +1,8 @@
 'use client'
 
+import { useLocale } from 'next-intl'
+import { datosRegfly } from '../../content/regfly-i18n'
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useInView } from 'framer-motion'
 
@@ -69,12 +72,13 @@ function Cola({ lado, color }: { lado: 'izquierda' | 'derecha'; color: string })
 }
 
 export function ChatAnimado() {
+  const texto = datosRegfly(useLocale(), TEXTO)
   const ref = useRef<HTMLDivElement>(null)
   const enVista = useInView(ref, { amount: 0.3 })
   const [fase, setFase] = useState(VACIO)
   const [letras, setLetras] = useState(0)
 
-  const pregunta = Array.from(TEXTO.pregunta)
+  const pregunta = Array.from(texto.pregunta)
   const total = pregunta.length
 
   useEffect(() => {
@@ -129,7 +133,7 @@ export function ChatAnimado() {
   return (
     <figure className="w-full max-w-[520px] mx-auto lg:mx-0 font-helvetica-neue">
       <p className="sr-only">
-        {TEXTO.pregunta} {TEXTO.respuesta} {TEXTO.filas.map((f) => `${f.doc}: ${f.resumen}`).join(' ')} {TEXTO.pie}
+        {texto.pregunta} {texto.respuesta} {texto.filas.map((f) => `${f.doc}: ${f.resumen}`).join(' ')} {texto.pie}
       </p>
       <div ref={ref} aria-hidden="true" className="rounded-[28px] border border-white/10 bg-slm-cabina p-4 sm:p-5">
         <div className={`flex flex-col gap-4 transition-opacity duration-500 ${fase === SALIENDO || fase === VACIO ? 'opacity-0' : 'opacity-100'}`}>
@@ -157,34 +161,34 @@ export function ChatAnimado() {
                       />
                     ))}
                 </span>
-                <span className="text-sm font-medium text-slm-dark">{TEXTO.preparando}</span>
+                <span className="text-sm font-medium text-slm-dark">{texto.preparando}</span>
                 <Cola lado="izquierda" color="bg-white" />
               </div>
             </div>
 
             <Aparece visible={conRespuesta} className="relative">
               <div className="rounded-[24px] rounded-bl-[4px] bg-white p-4 sm:p-5 text-slm-dark">
-                <p className="text-lg font-semibold leading-snug tracking-[-0.01em]">{TEXTO.respuesta}</p>
+                <p className="text-lg font-semibold leading-snug tracking-[-0.01em]">{texto.respuesta}</p>
                 <div className="mt-3.5 overflow-hidden rounded-xl border border-slm-dark/12 text-xs sm:text-[13px] leading-snug">
                   <Aparece visible={conRespuesta} retardo={300}>
                     <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_3rem] gap-x-2 bg-slm-light px-3 py-2 font-semibold">
-                      <span>{TEXTO.colNorma}</span>
-                      <span>{TEXTO.colQueDice}</span>
-                      <span className="text-right whitespace-nowrap">{TEXTO.colAbrir}</span>
+                      <span>{texto.colNorma}</span>
+                      <span>{texto.colQueDice}</span>
+                      <span className="text-right whitespace-nowrap">{texto.colAbrir}</span>
                     </div>
                   </Aparece>
-                  {TEXTO.filas.map((f) => (
+                  {texto.filas.map((f) => (
                     <Aparece key={f.doc} visible={conRespuesta} retardo={f.retardo}>
                       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_3rem] items-center gap-x-2 border-t border-slm-dark/12 px-3 py-2.5">
                         <span className="min-w-0 break-words font-semibold">{f.doc}</span>
                         <span className="min-w-0 text-slm-gray">{f.resumen}</span>
-                        <span className="text-right whitespace-nowrap text-slm-brand-dark underline underline-offset-2">{TEXTO.ver}</span>
+                        <span className="text-right whitespace-nowrap text-slm-brand-dark underline underline-offset-2">{texto.ver}</span>
                       </div>
                     </Aparece>
                   ))}
                 </div>
                 <Aparece visible={conRespuesta} retardo={1100}>
-                  <p className="mt-3 text-[13px] leading-snug text-slm-gray">{TEXTO.pie}</p>
+                  <p className="mt-3 text-[13px] leading-snug text-slm-gray">{texto.pie}</p>
                 </Aparece>
               </div>
               <Cola lado="izquierda" color="bg-white" />

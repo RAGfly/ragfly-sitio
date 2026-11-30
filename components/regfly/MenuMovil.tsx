@@ -1,11 +1,15 @@
 'use client'
 
+import { useLocale } from 'next-intl'
+import { textoRegfly } from '../../content/regfly-i18n'
+
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 /* Menú móvil de REGfly — mismo patrón que el Header de RAGfly (ícono que gira, panel que baja,
    enlaces que entran uno a uno). En pantallas anchas la navegación va en la propia cabecera. */
 export function MenuMovil({ links }: { links: readonly { l: string; h: string }[] }) {
+  const regflyLocale = useLocale()
   const [abierto, setAbierto] = useState(false)
 
   return (
@@ -14,7 +18,7 @@ export function MenuMovil({ links }: { links: readonly { l: string; h: string }[
         type="button"
         onClick={() => setAbierto((o) => !o)}
         className="xl:hidden text-slm-dark shrink-0"
-        aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
+        aria-label={textoRegfly(regflyLocale, abierto ? 'Cerrar menú' : 'Abrir menú')}
         aria-expanded={abierto}
       >
         <AnimatePresence mode="wait" initial={false}>
