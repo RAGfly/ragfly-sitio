@@ -197,5 +197,15 @@
   "Normativa chilena vigente, de la ley a la circular de cada regulador, con cita a la norma y al artículo. Simple, vigente y preciso.": "Réglementation chilienne en vigueur, de la loi à la circulaire de chaque régulateur, avec référence à la norme et à l'article. Simple, en vigueur et précis.",
   "normativa vigente para tu IA": "réglementation en vigueur pour ton IA",
   "Con cita a la norma y al artículo. REGfly, by RAGfly.": "Avec référence à la norme et à l'article. REGfly, par RAGfly.",
-  "Ley Chile (legislación citada por los reguladores)": "Ley Chile (législation citée par les régulateurs)"
+  "Ley Chile (legislación citada por los reguladores)": "Ley Chile (législation citée par les régulateurs)",
+  "Cobertura: lo que hoy puedes consultar": "Couverture : ce que vous pouvez consulter aujourd’hui",
+  "Áreas regulatorias, organismos y tipos de documento que REGfly Chile tiene cargados y consultables.": "Domaines réglementaires, organismes et types de documents que REGfly Chili a chargés et que vous pouvez consulter.",
+  "Cobertura de REGfly Chile": "Couverture de REGfly Chili",
+  "Lo que hoy está cargado y puedes consultar: áreas regulatorias, organismos y tipos de documento. La lista se actualiza a medida que crece el corpus.": "Ce qui est chargé aujourd’hui et que vous pouvez consulter : domaines réglementaires, organismes et types de documents. La liste se met à jour à mesure que le corpus grandit.",
+  "Organismos y áreas": "Organismes et domaines",
+  "Tipos de documento": "Types de documents",
+  "entre otros": "entre autres",
+  "No pudimos cargar la lista en este momento. Vuelve a intentarlo en unos minutos.": "Impossible de charger la liste pour le moment. Réessayez dans quelques minutes.",
+  "Ver el estado de cada área": "Voir l’état de chaque domaine",
+  "Ver todo lo que hoy se puede consultar": "Voir tout ce qui peut être consulté aujourd’hui"
 }

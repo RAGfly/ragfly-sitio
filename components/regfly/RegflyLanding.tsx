@@ -212,6 +212,7 @@ export function RegflyLanding() {const regflyLocale = useLocale();
             </Item>
           )}
         </Escalonado>
+        <p className="mt-6"><Link href="/cl/cobertura" className="font-medium text-slm-brand-dark underline underline-offset-4 hover:text-slm-dark">{textoRegfly(regflyLocale, "Ver todo lo que hoy se puede consultar")}</Link></p>
         <p className="mt-6 text-sm text-slm-gray max-w-2xl">{textoRegfly(regflyLocale, "Marcamos como Disponible solo lo que ya pas\xF3 nuestra evaluaci\xF3n. En evaluaci\xF3n significa que el material est\xE1 cargado y lo estamos midiendo antes de abrirlo.")}
 
 
