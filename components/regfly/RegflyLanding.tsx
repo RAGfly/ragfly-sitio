@@ -250,7 +250,7 @@ export function RegflyLanding() {const regflyLocale = useLocale();
       </Seccion>
 
       <Seccion id="planes" eyebrow={textoRegfly(regflyLocale, "Planes")} titulo={textoRegfly(regflyLocale, "Desde Free.")}>
-        <p className="text-base md:text-lg text-slm-gray max-w-2xl leading-relaxed">{textoRegfly(regflyLocale, 'Los planes de pago se contratarán próximamente. Sus cupos mensuales son compartidos por la organización y los impuestos aplicables se calculan en el pago.')}</p>
+        <p className="text-base md:text-lg text-slm-gray max-w-2xl leading-relaxed">{textoRegfly(regflyLocale, 'Los planes de pago se contratarán próximamente. Sus cupos mensuales son compartidos por la organización. Los precios son más IVA; el impuesto y el total se muestran al pagar.')}</p>
         <p className="mt-4 text-base text-slm-gray max-w-2xl leading-relaxed">{textoRegfly(regflyLocale, 'Cada plan trae dos cupos: RAG Agéntico, preguntas que REGfly responde con su cita por chat, MCP o API; y Retrieve Básico, búsquedas en la normativa cuya respuesta redacta tu propio agente.')}</p>
         <ul className="mt-4 space-y-2 text-base text-slm-gray">
           <li>{textoRegfly(regflyLocale, 'Free: 4 preguntas de RAG Agéntico y 25 búsquedas de Retrieve Básico por persona al mes.')}</li>

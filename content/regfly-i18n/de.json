@@ -35,7 +35,7 @@
   "Guías de integración": "Integrationsleitfäden",
   "Planes": "Pläne",
   "Desde Free.": "Ab Free.",
-  "Los planes de pago se contratarán próximamente. Sus cupos mensuales son compartidos por la organización y los impuestos aplicables se calculan en el pago.": "Die kostenpflichtigen Pläne sind demnächst verfügbar. Die monatlichen Kontingente werden in der Organisation geteilt; anfallende Steuern werden beim Bezahlen berechnet.",
+  "Los planes de pago se contratarán próximamente. Sus cupos mensuales son compartidos por la organización. Los precios son más IVA; el impuesto y el total se muestran al pagar.": "Die kostenpflichtigen Pläne sind demnächst verfügbar. Die monatlichen Kontingente werden in der Organisation geteilt. Die Preise verstehen sich zuzüglich MwSt.; Steuer und Gesamtbetrag werden beim Bezahlen angezeigt.",
   "Cada plan trae dos cupos: RAG Agéntico, preguntas que REGfly responde con su cita por chat, MCP o API; y Retrieve Básico, búsquedas en la normativa cuya respuesta redacta tu propio agente.": "Jeder Plan hat zwei Kontingente: Agentisches RAG, Fragen, die REGfly mit Quellenangabe per Chat, MCP oder API beantwortet; und Basis-Retrieve, Suchen in den Vorschriften, deren Antwort dein eigener Agent schreibt.",
   "Free: 4 preguntas de RAG Agéntico y 25 búsquedas de Retrieve Básico por persona al mes.": "Free: 4 Fragen Agentisches RAG und 25 Suchen Basis-Retrieve pro Person und Monat.",
   "Starter: USD 9 al mes · RAG Agéntico: 25 preguntas · Retrieve Básico: 250 búsquedas.": "Starter: 9 USD pro Monat · Agentisches RAG: 25 Fragen · Basis-Retrieve: 250 Suchen.",
