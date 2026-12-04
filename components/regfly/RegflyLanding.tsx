@@ -249,9 +249,14 @@ export function RegflyLanding() {const regflyLocale = useLocale();
       </Seccion>
 
       <Seccion id="planes" eyebrow={textoRegfly(regflyLocale, "Planes")} titulo={textoRegfly(regflyLocale, "Desde Free.")}>
-        <p className="text-base md:text-lg text-slm-gray max-w-2xl leading-relaxed">{textoRegfly(regflyLocale, "Free tiene un cupo personal de consultas. Los planes de pago tendr\xE1n cupos compartidos por la organizaci\xF3n; sus precios se publicar\xE1n en UF m\xE1s IVA cuando est\xE9n disponibles. Mientras, deja tu correo y te avisamos.")}
-
-        </p>
+        <p className="text-base md:text-lg text-slm-gray max-w-2xl leading-relaxed">{textoRegfly(regflyLocale, 'Los planes de pago se contratarán próximamente. Sus cupos mensuales son compartidos por la organización y los impuestos aplicables se calculan en el pago.')}</p>
+        <ul className="mt-4 space-y-2 text-base text-slm-gray">
+          <li>{textoRegfly(regflyLocale, 'Free: 25 búsquedas MCP por persona al mes.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Starter: USD 9 al mes · 25 consultas agénticas · 250 búsquedas MCP.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Growth: USD 39 al mes · 100 consultas agénticas · 1.000 búsquedas MCP.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Scale: USD 149 al mes · 400 consultas agénticas · 4.000 búsquedas MCP.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Business: USD 590 al mes · 2.000 consultas agénticas · 20.000 búsquedas MCP.')}</li>
+        </ul>
       </Seccion>
 
       <Seccion id="faq" eyebrow={textoRegfly(regflyLocale, "Preguntas frecuentes")} titulo={textoRegfly(regflyLocale, "Lo que m\xE1s nos preguntan.")}>
