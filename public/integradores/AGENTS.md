@@ -62,6 +62,7 @@ Confirms the connection and returns the active organization and workspace.
 - `mcp__ragfly__list_operations()` — what this key can do
 - `mcp__ragfly__get_operation(code)` / `mcp__ragfly__run_operation(code, input, confirm)` — schema and run
 - `mcp__ragfly__search_documents(query, limit)` — semantic search
+- `mcp__ragfly__save_search_as_collection(query, max_documents)` — keep a search's candidates as a snapshot collection, only when the person asks
 - `mcp__ragfly__set_active_area(area_code)` — set or release an organizational area focus
 - `mcp__ragfly__list_areas(...)` / `mcp__ragfly__list_locations(...)` — discover visible areas and document folders
 - Include `location_code` in search or ask to apply a temporary folder filter to that request.
@@ -176,7 +177,10 @@ Content-Type: application/json
 ```
 Returns `documents[]` with `code`, `name`, `summary`, `location`, `url`, `fs`,
 `rrf_score`, `max_similarity`, `rerank_score` and `chunks[]` (`text`, `page`,
-`extra.chunk_number`, `extra.similarity`). To search inside one collection, use
+`extra.chunk_number`, `extra.similarity`), plus `candidate_overview`: an
+approximate summary of every candidate considered, by document type, modified
+year, language and location, whose codes you can use to refine the search. To
+search inside one collection, use
 `POST /v1/collections/{collection_id}/read` with `{"resolution": "chunks", "query": "..."}`.
 
 ### View a document

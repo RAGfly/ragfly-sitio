@@ -35,11 +35,11 @@ import { RAGfly } from "@ragfly/sdk";
 
 const client = new RAGfly({ apiKey: process.env.RAGFLY_API_KEY! });
 
-// Retrieve and generate
+// Agentic RAG: RAGfly writes the answer
 const reply = await client.ask({ question: "What is the renewal date?" });
 console.log(reply.answer);
 
-// Retrieval only
+// Basic Retrieve: your code writes the answer
 const result = await client.search({ query: "active maintenance contracts", limit: 5 });
 for (const document of result.documents) {
   console.log(document.code, document.name, document.maxSimilarity);
@@ -114,8 +114,9 @@ keys; the SDK uses its key for `/v1` calls and does not mint keys.
 | `search({ query, limit?, minSimilarity?, workspaceCode?, collectionId?, locationCode? })` | `limit: 10`, `minSimilarity: 0` | `POST /v1/documents/search` | [`SearchResult`](#models); `locationCode` only narrows this request |
 | `searchFiltered({ query, filter, limit?, minSimilarity?, workspaceCode?, collectionId?, locationCode? })` | — | `POST /v1/documents/search` | [`SearchResult`](#models); `filter` is an object with `document_types`, `attributes` and `characteristics`. Take its codes from `listDocumentTypes()` and `listCharacteristics()` |
 
-- Hybrid search: vector and keyword results fused by rank into `rrfScore`. It is
-  simple retrieval without reranking, so `rerankScore` comes back `null`.
+- Hybrid search: vector and keyword results fused by rank into `rrfScore`. This is
+  the Basic Retrieve: results are reranked, and `rerankScore` is `null` only when
+  reranking was not available for that search.
 - `query` cannot be empty (`400 INVALID_REQUEST`). `limit` (1–100) is the
   maximum number of documents. `minSimilarity` goes from 0 to 1. `workspaceCode`
   searches one of your own workspaces.

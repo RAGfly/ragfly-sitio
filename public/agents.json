@@ -1,6 +1,6 @@
 {
   "name": "RAGfly",
-  "description": "Choose your folders and talk to your documents, with the source of every answer. Connect them to Claude, ChatGPT or your own agents. We don't store your documents.",
+  "description": "Choose your folders and talk to your documents, with the source of every answer. Connect them to ChatGPT, Claude or the AI you use. We don't store your documents.",
   "desktop": {
     "included_in": "all_plans",
     "free_plan_included": true,
@@ -8,7 +8,7 @@
   },
   "site": "https://ragfly.ai",
   "app": "https://app.ragfly.ai",
-  "updated": "2026-10-27",
+  "updated": "2026-12-04",
   "mcp": {
     "nombre": "ragfly",
     "endpointHTTP": "https://api.ragfly.ai/mcp-http/",
@@ -18,7 +18,7 @@
     "auth": "OAuth 2.1 or Authorization: Bearer rf_xxxxxxxxxx (API Key issued from a human session)",
     "scope": "Every call is filtered by the key owner’s organization, workspace, area and role. Flexible workspace focus is stored server-side."
   },
-  "total_mcp_tools": 42,
+  "total_mcp_tools": 43,
   "tools": [
     {
       "name": "session",
@@ -79,6 +79,11 @@
       "name": "compose_collections",
       "description": "Set algebra (COMPOSE) of two Collections → a new Collection handle",
       "parameters": "`operation`, `collection_id_a`, `collection_id_b`, `name?`, `collection_type?` (`TEMPORARY`|`SAVED`)"
+    },
+    {
+      "name": "save_search_as_collection",
+      "description": "Runs a search again and keeps its candidates as a new snapshot Collection; call it only when the person asks",
+      "parameters": "`query`, `max_documents?`, `name?`, `collection_type?`, `collection_id?`, `filter?`, `location_code?`"
     },
     {
       "name": "read_collection",
@@ -142,7 +147,7 @@
     },
     {
       "name": "search_documents",
-      "description": "Direct semantic search over the corpus. `filter` narrows by document type, file attributes and content characteristics (codes from `list_document_types` and `list_characteristics`); a valid filter answers `filter_not_available` until structured filters are enabled for the organization",
+      "description": "Basic Retrieve: RAGfly searches, reranks and marks validity; your agent writes the answer. `filter` narrows by document type, file attributes and content characteristics (codes from `list_document_types` and `list_characteristics`); a valid filter answers `filter_not_available` until structured filters are enabled for the organization",
       "parameters": "`query`, `limit?`, `min_similarity?`, `workspace_code?`, `collection_id?`, `filter?`, `location_code?`"
     },
     {
@@ -157,7 +162,7 @@
     },
     {
       "name": "ask",
-      "description": "Natural language question with full RAG (non-streaming). `mode: \"help\"` answers questions about RAGfly itself instead, without links to web screens",
+      "description": "Agentic RAG: RAGfly writes the cited answer, exactly as in the RAGfly chat (non-streaming). `mode: \"help\"` answers questions about RAGfly itself instead, without links to web screens",
       "parameters": "`message`, `function_code?`, `conversation_id?`, `title?`, `location_code?`, `mode?`"
     },
     {
@@ -177,7 +182,7 @@
     },
     {
       "name": "get_agent_context",
-      "description": "Authenticated layered prompt, identity, allowed tools and limits for Agentic Retrieval. Tool names are stable English identifiers; the available list and schemas depend on identity/profile",
+      "description": "Authenticated layered prompt, identity, allowed tools and limits to run the Agentic RAG inside your own agent. Tool names are stable English identifiers; the available list and schemas depend on identity/profile",
       "parameters": "`function_profile?` (`user_chat`|`support_chat`)"
     },
     {

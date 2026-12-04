@@ -40,7 +40,7 @@ export const FALLBACK: Catalogo = {
   ],
   caracteristicas: [
     { codigo_caracteristica: 'CORPUS_ACTIVO', nombre: 'Corpus activo', tipo_caracteristica: 'CUPO', unidad: 'páginas', unidades_adicional_recurrente: 10000, precio_adicional_recurrente_usd: 10 },
-    { codigo_caracteristica: 'RETRIEVALS', nombre: 'Retrieval simple', tipo_caracteristica: 'CUPO', unidad: 'retrievals' },
+    { codigo_caracteristica: 'RETRIEVALS', nombre: 'Retrieve Básico', tipo_caracteristica: 'CUPO', unidad: 'consultas' },
     { codigo_caracteristica: 'RAG_AGENTICO', nombre: 'RAG Agéntico', tipo_caracteristica: 'CUPO', unidad: 'operaciones', unidades_pack: 50, precio_pack_usd: 59 },
     { codigo_caracteristica: 'ENTIDADES', nombre: 'Workspaces', tipo_caracteristica: 'CUPO', unidad: null },
     { codigo_caracteristica: 'AREAS', nombre: 'Áreas', tipo_caracteristica: 'CUPO', unidad: null },

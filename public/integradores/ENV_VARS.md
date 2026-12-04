@@ -34,11 +34,10 @@ Full walkthrough: [QUICKSTART.md](QUICKSTART.md).
 
 For MCP clients that cannot do the browser sign-in, `ragfly-mcp-setup.sh`
 ([MCP.md](MCP.md#set-up-with-one-command-api-key)) keeps the key in one private file
-instead of in each client's config:
-
-The script writes that file (mode 600) and installs the launcher
-`~/.ragfly/bin/ragfly-mcp.sh`, which reads it and starts the MCP bridge with your key.
-You never edit the file by hand and no client config contains the key.
+instead of in each client's config. The script writes that file (mode 600) and installs
+the launcher `~/.ragfly/bin/ragfly-mcp.sh`, which reads it and starts the MCP bridge with
+your key. On Windows the file is `%USERPROFILE%\.ragfly\ragfly-mcp.env`, readable only by
+your user. You never edit the file by hand and no client config contains the key.
 
 `RAGFLY_API_URL` (above) still overrides the backend URL, and `RAGFLY_MCP_ENV_FILE`
 points the launcher at another file. This file is not `config.env`, which belongs

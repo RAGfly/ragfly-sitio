@@ -29,11 +29,11 @@ The package exports `RAGfly`, `RAGflyError`, `SearchResult`, `AskResponse`,
 from ragfly import RAGfly
 
 with RAGfly(api_key="rf_...") as client:
-    # Retrieve and generate
+    # Agentic RAG: RAGfly writes the answer
     reply = client.ask("What is the renewal date?")
     print(reply.answer)
 
-    # Retrieval only
+    # Basic Retrieve: your code writes the answer
     result = client.search("active maintenance contracts", limit=5)
     for document in result.documents:
         print(document.code, document.name, document.max_similarity)
@@ -100,8 +100,9 @@ keys; the SDK uses its key for `/v1` calls and does not mint keys.
 | `search(query, *, limit=10, min_similarity=0.0, workspace_code=None, collection_id=None, location_code=None)` | `POST /v1/documents/search` | [`SearchResult`](#models); `location_code` narrows this request to a visible folder subtree |
 | `search_filtered(query, *, filter, limit=None, min_similarity=None, workspace_code=None, collection_id=None, location_code=None)` | `POST /v1/documents/search` | [`SearchResult`](#models); `filter` is an object with `document_types`, `attributes` and `characteristics`. Take its codes from `list_document_types()` and `list_characteristics()` |
 
-- Hybrid search: vector and keyword results fused by rank into `rrf_score`. It
-  is simple retrieval without reranking, so `rerank_score` comes back `None`.
+- Hybrid search: vector and keyword results fused by rank into `rrf_score`. This
+  is the Basic Retrieve: results are reranked, and `rerank_score` is `None` only
+  when reranking was not available for that search.
 - `query` cannot be empty (`400 INVALID_REQUEST`). `limit` (1–100) is the
   maximum number of documents. `min_similarity` goes from 0 to 1.
   `workspace_code` searches one of your own workspaces.

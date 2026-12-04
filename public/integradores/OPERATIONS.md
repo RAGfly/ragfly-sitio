@@ -32,7 +32,7 @@ Internal role identifiers and fields without a public mapping are omitted. A cat
 without an English alias fails with a safe English error instead of exposing its internal code.
 Organization-authored names, descriptions, prompts and document content keep their original language.
 
-## Operations (80: 34 read, 35 write, 11 write_confirm)
+## Operations (89: 36 read, 41 write, 12 write_confirm)
 
 *Minimum profile* is the lowest access level of the screens that use the operation;
 the key's role must also include one of those screens.
@@ -48,7 +48,6 @@ the key's role must also include one of those screens.
 | Operation | Kind | Minimum profile | Screens |
 |---|---|---|---|
 | `areas.create` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
-| `areas.delete` | write_confirm | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 | `areas.list` | read | USER | `COLLECTIONS`, `MANAGE_USERS`, `MANAGE_WORKSPACES` |
 | `areas.list_locations` | read | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 | `areas.update` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
@@ -65,13 +64,19 @@ the key's role must also include one of those screens.
 |---|---|---|---|
 | `collections.create` | write | USER | `COLLECTIONS` |
 | `collections.delete` | write_confirm | USER | `COLLECTIONS` |
-| `collections.list` | read | USER | `CHAT-FINAL-USER`, `CHAT-USER`, `COLLECTIONS` |
+| `collections.list` | read | USER | `CHAT-USER`, `COLLECTIONS` |
 | `collections.list_documents` | read | USER | `COLLECTIONS` |
 | `collections.reapply_skill` | write | USER | `COLLECTIONS` |
 | `collections.refresh` | write | USER | `COLLECTIONS` |
 | `collections.save` | write | USER | `COLLECTIONS` |
 | `collections.set_criteria` | write | USER | `COLLECTIONS` |
 | `collections.update` | write | USER | `COLLECTIONS` |
+
+### `conversations`
+
+| Operation | Kind | Minimum profile | Screens |
+|---|---|---|---|
+| `conversations.get` | read | USER | `CHAT-FINAL-USER` |
 
 ### `document_statuses`
 
@@ -98,7 +103,7 @@ the key's role must also include one of those screens.
 | `document_types.summary_by_workspace` | read | ADMINISTRATOR | `GROUP_DOCUMENT_TYPES` |
 | `document_types.update` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES`, `GROUP_DOCUMENT_TYPES` |
 | `document_types.update_category` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
-| `document_types.update_feature` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `document_types.update_feature` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES`, `GROUP_DOCUMENT_TYPES` |
 
 ### `documents`
 
@@ -106,7 +111,7 @@ the key's role must also include one of those screens.
 |---|---|---|---|
 | `documents.count_by_status` | read | ADMINISTRATOR | `DOCS_DASHBOARD`, `PROCESS_DOCUMENTS`, `PROCESS_PIPELINE` |
 | `documents.delete` | write_confirm | USER | `DOCUMENTS`, `PROCESS_DOCUMENTS` |
-| `documents.get` | read | USER | `DOCUMENTS` |
+| `documents.get` | read | USER | `CHAT-FINAL-USER`, `DOCUMENTS`, `PRIORITY_INTAKE` |
 | `documents.get_chunks` | read | USER | `DOCUMENTS` |
 | `documents.get_features` | read | USER | `DOCUMENTS` |
 | `documents.list` | read | USER | `DOCS_DASHBOARD`, `DOCUMENTS`, `PROCESS_DOCUMENTS` |
@@ -118,18 +123,27 @@ the key's role must also include one of those screens.
 
 | Operation | Kind | Minimum profile | Screens |
 |---|---|---|---|
+| `feature_categories.create` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `feature_categories.create_type` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `feature_categories.delete` | write_confirm | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
 | `feature_categories.generate_md` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `feature_categories.list` | read | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `feature_categories.list_types` | read | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `feature_categories.reorder` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `feature_categories.update` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
+| `feature_categories.update_type` | write | ADMINISTRATOR | `DOC_FEATURE_CATEGORIES` |
 
 ### `functions`
 
 | Operation | Kind | Minimum profile | Screens |
 |---|---|---|---|
-| `functions.get` | read | USER | `AUDIT_USERS`, `CHAT-FINAL-USER`, `CHAT-USER`, `DOCS_DASHBOARD`, `MANAGE_GROUP_PROCESSES`, `SECURITY-DASHBOARD`, `SUBSCRIPTION_CANCELLATIONS` |
+| `functions.get` | read | USER | `AUDIT_USERS`, `CHAT-USER`, `DOCS_DASHBOARD`, `MANAGE_GROUP_PROCESSES`, `SECURITY-DASHBOARD`, `SUBSCRIPTION_CANCELLATIONS` |
 
 ### `groups`
 
 | Operation | Kind | Minimum profile | Screens |
 |---|---|---|---|
+| `groups.generate_description` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 | `groups.update` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 | `groups.update_parameters` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 
@@ -167,18 +181,11 @@ the key's role must also include one of those screens.
 | `pipeline_runs.list` | read | ADMINISTRATOR | `PROCESS_DOCUMENTS`, `PROCESS_PIPELINE` |
 | `pipeline_runs.update` | write | ADMINISTRATOR | `PROCESS_DOCUMENTS` |
 
-### `processes`
-
-| Operation | Kind | Minimum profile | Screens |
-|---|---|---|---|
-| `processes.list` | read | USER | `PROFILE_PROCESS` |
-| `processes.profile_dashboard` | read | USER | `PROFILE_PROCESS` |
-| `processes.update` | write | USER | `PROFILE_PROCESS` |
-
 ### `queue`
 
 | Operation | Kind | Minimum profile | Screens |
 |---|---|---|---|
+| `queue.batch_status` | read | ADMINISTRATOR | `PROCESS_DOCUMENTS` |
 | `queue.list_orphans` | read | ADMINISTRATOR | `PROCESS_PIPELINE` |
 | `queue.list_run` | read | ADMINISTRATOR | `PROCESS_DOCUMENTS` |
 | `queue.pipeline_summary` | read | ADMINISTRATOR | `DOCS_DASHBOARD`, `PROCESS_PIPELINE` |
@@ -209,6 +216,7 @@ the key's role must also include one of those screens.
 | `users.list` | read | ADMINISTRATOR | `MANAGE_USERS` |
 | `users.list_roles` | read | ADMINISTRATOR | `MANAGE_USERS` |
 | `users.list_workspaces` | read | ADMINISTRATOR | `MANAGE_USERS` |
+| `users.remove_role` | write_confirm | ADMINISTRATOR | `MANAGE_USERS` |
 | `users.remove_workspace` | write_confirm | ADMINISTRATOR | `MANAGE_USERS` |
 | `users.reorder_roles` | write | ADMINISTRATOR | `MANAGE_USERS` |
 | `users.update` | write | ADMINISTRATOR | `MANAGE_USERS` |
@@ -218,27 +226,34 @@ the key's role must also include one of those screens.
 | Operation | Kind | Minimum profile | Screens |
 |---|---|---|---|
 | `workspaces.create` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
+| `workspaces.generate_description` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 | `workspaces.get_dependencies` | read | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 | `workspaces.list` | read | ADMINISTRATOR | `MANAGE_USERS`, `MANAGE_WORKSPACES`, `SECURITY-DASHBOARD` |
 | `workspaces.update` | write | ADMINISTRATOR | `MANAGE_WORKSPACES` |
 
-## Not published, and why (47)
+## Not published, and why (64)
 
 These parts of the application do not cross to agents. A person does them in the web app,
 or they are already available under another name.
 
 | Why | Screens | Operations |
 |---|---|---|
-| Managing the locations documents are loaded from (creating, editing, syncing, removing and assigning them to an area, or reviewing their method and impact) is done by a person in the web app. Agents can list folders with `GET /v1/locations`. | `DOC_LOCATIONS`, `MANAGE_WORKSPACES`, `PROCESS_PIPELINE` | 13 |
-| Plan changes, purchases and cancellations move money or a contract: a person does them in the web app. | `PAYMENT_METHODS`, `SUBSCRIPTION_CANCELLATIONS` | 9 |
+| Managing the locations documents are loaded from (creating, editing, syncing, removing and assigning them to an area, or reviewing their method and impact) is done by a person in the web app. Agents can list folders with `GET /v1/locations`. | `DOC_LOCATIONS`, `MANAGE_WORKSPACES`, `PROCESS_PIPELINE` | 16 |
+| Plan changes, purchases and cancellations move money or a contract: a person does them in the web app. | `LLM_COSTS_GROUP`, `PAYMENT_METHODS`, `SUBSCRIPTION_CANCELLATIONS` | 11 |
 | An agent credential does not manage credentials (API keys). | `API_KEYS`, `SECURITY-DASHBOARD` | 4 |
 | Connector secrets need a person's session. | — | 4 |
 | Ingestion steps driven by the web app's session. How an agent drives them is still to be decided. | `PROCESS_DOCUMENTS`, `PROCESS_PIPELINE` | 4 |
-| Already published as `GET /v1/locations`. | `CHAT-FINAL-USER`, `CHAT-USER`, `DOC_LOCATIONS`, `MANAGE_WORKSPACES`, `PROCESS_DOCUMENTS`, `PROCESS_PIPELINE` | 1 |
+| RAGfly Desktop and observer status, and recording its download, belong to the person's own computer. | `HOME` | 3 |
+| Already published as `POST /v1/ask`. | `CHAT-FINAL-USER`, `CHAT-HISTORY` | 2 |
+| Connecting Google Drive is an interactive browser OAuth flow that needs a person's session; it is not an agent operation. | `PROCESS_PIPELINE` | 2 |
+| Priority upload needs the file in the web browser. How an agent hands it over is still to be decided. | `PRIORITY_INTAKE` | 2 |
+| Welcome notices and marking them as seen belong to the person's web interface. | `CHAT-FINAL-USER` | 2 |
+| Already published as `DELETE /v1/conversations/{conversation_id}`. | `CHAT-FINAL-USER` | 1 |
+| Already published as `GET /v1/conversations`. | `CHAT-FINAL-USER` | 1 |
+| Already published as `GET /v1/locations`. | `CHAT-USER`, `DOC_LOCATIONS`, `MANAGE_WORKSPACES`, `PRIORITY_INTAKE`, `PROCESS_DOCUMENTS`, `PROCESS_PIPELINE` | 1 |
 | Already published as `GET /v1/organization`. | `MANAGE_WORKSPACES` | 1 |
 | Already published as `GET /v1/skills`. | `PROCESS_PIPELINE` | 1 |
 | Already published as `GET /v1/usage`. | `LLM_COSTS_GROUP` | 1 |
-| Already published as `POST /v1/ask`. | `CHAT-HISTORY` | 1 |
 | Already published as `parameters.list_group`. | `MANAGE_WORKSPACES` | 1 |
 | Deleting a workspace is decided by a person in the web app. | `MANAGE_WORKSPACES` | 1 |
 | Internal machinery (LLM model registry), outside the DOCS application. | `DOC_FEATURE_CATEGORIES` | 1 |

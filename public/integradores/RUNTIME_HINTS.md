@@ -66,8 +66,8 @@ threshold above 0, keyword-only matches (no similarity) are left out.
 
 **Scores:** each document carries `rrf_score` (the hybrid rank: vector + lexical,
 fused with RRF) and `max_similarity` (its best vector match); each chunk carries
-`extra.similarity`. `search_documents` is simple retrieval without reranking, so
-`rerank_score` comes back `null` there. A low score on a specific question may
+`extra.similarity`. `search_documents` (the Basic Retrieve) also reranks:
+`rerank_score` is `null` only when reranking was not available for that search. A low score on a specific question may
 indicate the corpus does not contain the answer — better to respond "no evidence
 found" than to force a response with irrelevant chunks. Use the `min_similarity`
 parameter to filter at source.

@@ -43,6 +43,7 @@ content keeps its original language.
 | **`AGENTS.md`** | Drop this in the root of your Codex workspace |
 | **`MCP.md`** | Claude Code, Cursor, Cline — MCP setup |
 | **`REST.md`** | Backends, pipelines, n8n/Make — the `/v1` reference |
+| **`GUIA_CLIENTE_LLAMADA_CON_LLAVE_DE_PERFIL.md`** | Spanish: a client with many customers — one profile and key per customer, chat link or `/v1` call |
 | **`OPERATIONS.md`** | Every operation of the application through `/v1/operations`, on the five surfaces, and what is not published and why |
 | **`CLI.md`** | Terminal and scripts |
 | **`SDK.md`** | Python SDK |

@@ -93,6 +93,7 @@ permission, issue a newly scoped key before requesting documents again.
 | `POST` | `/v1/collections/{collection_id}/refresh` | Re-materialize a collection |
 | `POST` | `/v1/collections/{collection_id}/save` | Save a `TEMPORARY` collection as `SAVED` |
 | `POST` | `/v1/collections/compose` | Set operation over two collections |
+| `POST` | `/v1/collections/from-search` | Run a search again and keep its candidates as a new snapshot collection |
 | `POST` | `/v1/collections/{collection_id}/read` | Read a collection (`count`, `manifest`, `chunks`, `text`) |
 | `GET` | `/v1/queue` | Processing queue (`process`, `status`, `limit`) |
 | `GET` | `/v1/runs` | Skill run history |
@@ -312,11 +313,22 @@ Response fields are English:
 
 - Each document carries its most relevant `chunks`. `page` is `null` when the
   source has no pages.
+- A search stores nothing. If the person wants to keep the set, call `POST /v1/collections/from-search` with
+  `{"query": "...", "max_documents": 100, "name": "", "collection_type": "SAVED"}` (`collection_id`, `filter` and
+  `location_code` are optional). It runs the search again in the active workspace and answers
+  `{created, candidates, collection}`. The collection is a snapshot: `refresh` does not apply to it. With no candidates,
+  `created` is `false` and nothing is created.
+- `candidate_overview` summarizes every candidate considered, returned or not:
+  `candidates` (how many) and its top values in `by_document_type`,
+  `by_modified_year` (the file's modification date), `by_language` and
+  `by_location`. Use the codes to refine with `filter` or `location_code`. It is
+  approximate, is not a count of the corpus, and nothing is stored.
 - The chunk's own score is `extra.similarity`. Per document: `rrf_score` (the
   hybrid rank), `max_similarity` (its best vector match; `null` when none of its
   chunks has a vector score) and `rerank_score`.
-- This route is simple retrieval: it does not rerank, so `rerank_score` comes
-  back `null`.
+- This route is the Basic Retrieve: RAGfly searches, reranks and marks
+  validity, and your code writes the answer (`POST /v1/ask` is the Agentic RAG,
+  where RAGfly writes it). `rerank_score` is `null` only when reranking was not available for that search.
 - `location` and `fs` (abridged above) say where the original lives, by design;
   see [File locations](#file-locations-fs).
 - Each call counts against the `RETRIEVALS` quota (`GET /v1/usage`).

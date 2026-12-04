@@ -424,14 +424,14 @@ is lost on a redeploy.
 | `list_skills` | LLM skills available to you (the same list as `catalog`) | — |
 | `get_skill` | Skill detail: type and output; prompt and model only if your role administers skills | `skill_code` |
 | `run_skill` | Queues a run over a collection or document | `skill_code`, `collection_id?`, `document_code?` |
-| `search_documents` | Direct semantic search over the corpus. `filter` narrows by document type, file attributes and content characteristics (codes from `list_document_types` and `list_characteristics`); a valid filter answers `filter_not_available` until structured filters are enabled for the organization | `query`, `limit?`, `min_similarity?`, `workspace_code?`, `collection_id?`, `filter?`, `location_code?` |
+| `search_documents` | Basic Retrieve: RAGfly searches, reranks and marks validity; your agent writes the answer. `filter` narrows by document type, file attributes and content characteristics (codes from `list_document_types` and `list_characteristics`); a valid filter answers `filter_not_available` until structured filters are enabled for the organization | `query`, `limit?`, `min_similarity?`, `workspace_code?`, `collection_id?`, `filter?`, `location_code?` |
 | `list_document_types` | Document types of the workspace as a tree, with parent, synonyms and document counts. Picking a type also covers its more specific types | `workspace_code?` |
 | `list_characteristics` | Content characteristics (a date, an amount, an ID, a person…) available for the given types and their more specific ones | `document_types?`, `workspace_code?` |
-| `ask` | Natural language question with full RAG (non-streaming). `mode: "help"` answers questions about RAGfly itself instead, without links to web screens | `message`, `function_code?`, `conversation_id?`, `title?`, `location_code?`, `mode?` |
+| `ask` | Agentic RAG: RAGfly writes the cited answer, exactly as in the RAGfly chat (non-streaming). `mode: "help"` answers questions about RAGfly itself instead, without links to web screens | `message`, `function_code?`, `conversation_id?`, `title?`, `location_code?`, `mode?` |
 | `set_active_area` | Set or release an organizational area focus | `area_code` (required; `null` releases) |
 | `list_areas` | List visible organizational areas | `workspace_code?`, `parent_code?`, `query?`, `limit?`, `cursor?` |
 | `list_locations` | List visible document folders | `workspace_code?`, `parent_code?`, `query?`, `limit?`, `cursor?` |
-| `get_agent_context` | Authenticated layered prompt, identity, allowed tools and limits for Agentic Retrieval. Tool names are stable English identifiers; the available list and schemas depend on identity/profile | `function_profile?` (`user_chat`\|`support_chat`) |
+| `get_agent_context` | Authenticated layered prompt, identity, allowed tools and limits to run the Agentic RAG inside your own agent. Tool names are stable English identifiers; the available list and schemas depend on identity/profile | `function_profile?` (`user_chat`\|`support_chat`) |
 | `run_agent_tool` | Runs one tool from the current authenticated AgentContext | `public_name`, `arguments_json?`, `function_profile?` |
 | `get_organization` | Reads this organization's profile and what is still missing | — |
 | `update_organization` | Writes the profile. Needs an administrator of the organization | `group_description?`, `group_system_prompt?`, `workspace_description?`, `workspace_system_prompt?` |
@@ -470,10 +470,13 @@ operation's schema and `run_operation` to run it; a `write_confirm` operation
 returns a preview (`executed: false`) until you repeat the call with
 `confirm=true` after the person agrees.
 
-For **Retrieval**, call `search_documents` and let your agent reason over the
-returned evidence. For **Agentic Retrieval**, call `get_agent_context`, use its
-`system_prompt` and limits, and invoke only tools declared in `tools` through
-`run_agent_tool`. Tool names are stable English public identifiers; names
+For the **Basic Retrieve**, call `search_documents` and let your agent reason
+over the returned evidence and write the answer. For the **Agentic RAG**, call
+`ask`: RAGfly writes the answer, checks that every statement is supported and
+cites the sources, exactly as in the RAGfly chat; only the interface changes, and
+it uses the same quota. To run the Agentic RAG inside your own agent, call
+`get_agent_context`, use its `system_prompt` and limits, and invoke only tools
+declared in `tools` through `run_agent_tool`. Tool names are stable English public identifiers; names
 backed by catalog entries derive from their `*_en` aliases. The available list
 and argument schemas vary by identity/profile, so read them from the context at
 run time and pass the returned `public_name` unchanged. Never cache or persist

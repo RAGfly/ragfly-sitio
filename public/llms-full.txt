@@ -1,18 +1,18 @@
 # RAGfly — Your AI, answering from your documents
 
-> Choose your folders and talk to your documents, with the source of every answer. Connect them to Claude, ChatGPT or your own agents. We don't store your documents.
+> Choose your folders and talk to your documents, with the source of every answer. Connect them to ChatGPT, Claude or the AI you use. We don't store your documents.
 
 ## HOW IT WORKS
 
 1. Choose your folders. With RAGfly Desktop, on Mac or Windows. RAGfly reads, organizes and indexes them on its own — scans included. We don't store your documents.
 2. Try it in the chat. Ask RAGfly's chat about your documents and see how it answers. Every answer comes with its source: the document and the page.
-3. Connect your agents. Then put it to work: Claude, ChatGPT or your own agents query your documents whenever they need them. Over MCP, REST, the SDK or the CLI.
+3. Connect your AI. Then put it to work: Claude, ChatGPT or your own agents query your documents whenever they need them. Over MCP, REST, the SDK or the CLI.
 
 ## Agent interface catalog
 
 Discover MCP tools with tools/list. Discover the separate manifest operations with GET /v1/operations.
 
-Updated: 2026-10-27
+Updated: 2026-12-04
 
 ## MCP connection
 
@@ -26,7 +26,7 @@ Updated: 2026-10-27
 
 API keys are issued through a signed-in human session. A fixed-workspace key cannot change workspace. A flexible key can select an authorized workspace or release focus with workspace_code: null; the server persists the focus for that key.
 
-## MCP tools (42)
+## MCP tools (43)
 
 ### session
 
@@ -84,6 +84,11 @@ Parameters: `collection_id`, `doc_limit`
 
 Set algebra (COMPOSE) of two Collections → a new Collection handle
 Parameters: `operation`, `collection_id_a`, `collection_id_b`, `name?`, `collection_type?` (`TEMPORARY`|`SAVED`)
+
+### save_search_as_collection
+
+Runs a search again and keeps its candidates as a new snapshot Collection; call it only when the person asks
+Parameters: `query`, `max_documents?`, `name?`, `collection_type?`, `collection_id?`, `filter?`, `location_code?`
 
 ### read_collection
 
@@ -146,7 +151,7 @@ Parameters: `skill_code`, `collection_id?`, `document_code?`
 
 ### search_documents
 
-Direct semantic search over the corpus. `filter` narrows by document type, file attributes and content characteristics (codes from `list_document_types` and `list_characteristics`); a valid filter answers `filter_not_available` until structured filters are enabled for the organization
+Basic Retrieve: RAGfly searches, reranks and marks validity; your agent writes the answer. `filter` narrows by document type, file attributes and content characteristics (codes from `list_document_types` and `list_characteristics`); a valid filter answers `filter_not_available` until structured filters are enabled for the organization
 Parameters: `query`, `limit?`, `min_similarity?`, `workspace_code?`, `collection_id?`, `filter?`, `location_code?`
 
 ### list_document_types
@@ -161,7 +166,7 @@ Parameters: `document_types?`, `workspace_code?`
 
 ### ask
 
-Natural language question with full RAG (non-streaming). `mode: "help"` answers questions about RAGfly itself instead, without links to web screens
+Agentic RAG: RAGfly writes the cited answer, exactly as in the RAGfly chat (non-streaming). `mode: "help"` answers questions about RAGfly itself instead, without links to web screens
 Parameters: `message`, `function_code?`, `conversation_id?`, `title?`, `location_code?`, `mode?`
 
 ### set_active_area
@@ -181,7 +186,7 @@ Parameters: `workspace_code?`, `parent_code?`, `query?`, `limit?`, `cursor?`
 
 ### get_agent_context
 
-Authenticated layered prompt, identity, allowed tools and limits for Agentic Retrieval. Tool names are stable English identifiers; the available list and schemas depend on identity/profile
+Authenticated layered prompt, identity, allowed tools and limits to run the Agentic RAG inside your own agent. Tool names are stable English identifiers; the available list and schemas depend on identity/profile
 Parameters: `function_profile?` (`user_chat`|`support_chat`)
 
 ### run_agent_tool
