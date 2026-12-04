@@ -8,7 +8,11 @@ export async function GET() {
 
 > Que tu IA responda con la normativa vigente. Normativa chilena con cita a la norma y al artículo. Simple, vigente y preciso.
 
-REGfly es el módulo de regulación de RAGfly (en la app: «RAGfly - Regulación»). Se consulta por chat, MCP, REST, SDK y CLI con la cuenta RAGfly.
+REGfly es el módulo de regulación de RAGfly. Se consulta por chat, MCP, REST, SDK y CLI con la cuenta RAGfly.
+
+- RAG Agéntico: REGfly redacta la respuesta con su cita, por chat, MCP (\`ask\`) o API (\`POST /v1/ask\`).
+- Retrieve Básico: REGfly busca y entrega la normativa con su vigencia y tu agente redacta (MCP \`search_documents\`, API \`POST /v1/documents/search\`).
+- Cada plan trae un cupo mensual para cada uno; Free: 4 preguntas de RAG Agéntico y 25 búsquedas de Retrieve Básico por persona.
 
 - Cita primero la norma superior cuando hay conflicto entre normas.
 - Cada documento guarda fuente oficial, fecha de vigencia y fecha de término; lo derogado se marca.

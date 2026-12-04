@@ -251,12 +251,13 @@ export function RegflyLanding() {const regflyLocale = useLocale();
 
       <Seccion id="planes" eyebrow={textoRegfly(regflyLocale, "Planes")} titulo={textoRegfly(regflyLocale, "Desde Free.")}>
         <p className="text-base md:text-lg text-slm-gray max-w-2xl leading-relaxed">{textoRegfly(regflyLocale, 'Los planes de pago se contratarán próximamente. Sus cupos mensuales son compartidos por la organización y los impuestos aplicables se calculan en el pago.')}</p>
+        <p className="mt-4 text-base text-slm-gray max-w-2xl leading-relaxed">{textoRegfly(regflyLocale, 'Cada plan trae dos cupos: RAG Agéntico, preguntas que REGfly responde con su cita por chat, MCP o API; y Retrieve Básico, búsquedas en la normativa cuya respuesta redacta tu propio agente.')}</p>
         <ul className="mt-4 space-y-2 text-base text-slm-gray">
-          <li>{textoRegfly(regflyLocale, 'Free: 25 búsquedas MCP por persona al mes.')}</li>
-          <li>{textoRegfly(regflyLocale, 'Starter: USD 9 al mes · 25 consultas agénticas · 250 búsquedas MCP.')}</li>
-          <li>{textoRegfly(regflyLocale, 'Growth: USD 39 al mes · 100 consultas agénticas · 1.000 búsquedas MCP.')}</li>
-          <li>{textoRegfly(regflyLocale, 'Scale: USD 149 al mes · 400 consultas agénticas · 4.000 búsquedas MCP.')}</li>
-          <li>{textoRegfly(regflyLocale, 'Business: USD 590 al mes · 2.000 consultas agénticas · 20.000 búsquedas MCP.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Free: 4 preguntas de RAG Agéntico y 25 búsquedas de Retrieve Básico por persona al mes.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Starter: USD 9 al mes · RAG Agéntico: 25 preguntas · Retrieve Básico: 250 búsquedas.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Growth: USD 39 al mes · RAG Agéntico: 100 preguntas · Retrieve Básico: 1.000 búsquedas.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Scale: USD 149 al mes · RAG Agéntico: 400 preguntas · Retrieve Básico: 4.000 búsquedas.')}</li>
+          <li>{textoRegfly(regflyLocale, 'Business: USD 590 al mes · RAG Agéntico: 2.000 preguntas · Retrieve Básico: 20.000 búsquedas.')}</li>
         </ul>
       </Seccion>
 
