@@ -5,7 +5,7 @@ import { esHostRegfly, URL_REGFLY } from '../../../lib/host'
 
 export async function GET() {
   if (!esHostRegfly((await headers()).get('host'))) notFound()
-  const urls = [`${URL_REGFLY}/cl`]
+  const urls = [`${URL_REGFLY}/cl`, `${URL_REGFLY}/cl/cobertura`]
   for (const a of AREAS) {
     urls.push(`${URL_REGFLY}/cl/${a.slug}`)
     for (const s of a.supervisores) urls.push(`${URL_REGFLY}/cl/${a.slug}/${s.slug}`)
