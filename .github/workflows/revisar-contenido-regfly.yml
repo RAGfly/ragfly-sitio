@@ -1,7 +1,7 @@
 # Revisión diaria: ¿el sitio de REGfly dice lo mismo que lo publicado en producción?
 # Si falta algo (área sin texto, texto sin traducción, respaldo desactualizado) deja un
-# issue con la lista exacta, o actualiza el que ya esté abierto. Cuando vuelve a coincidir,
-# lo cierra. Procedimiento: regu-Ragfly/docs/operacion/ACTUALIZAR_CONTENIDO_REGFLY.md.
+# issue con la lista exacta, o actualiza el que ya esté abierto, y termina en rojo para que
+# el aviso llegue a «Procesos Sistema». Cuando vuelve a coincidir, cierra el issue. Procedimiento: regu-Ragfly/docs/operacion/ACTUALIZAR_CONTENIDO_REGFLY.md.
 name: revisar-contenido-regfly
 
 on:
@@ -44,5 +44,20 @@ jobs:
           elif [ "$CODIGO" = "0" ] && [ -n "$ABIERTO" ]; then
             gh issue close "$ABIERTO" --repo "$GITHUB_REPOSITORY" --comment 'El contenido volvió a coincidir con lo publicado.'
           fi
+      # La corrida termina en rojo con la lista como anotación: la sonda de CI de RAGfly (kernel,
+      # sonda_ci_github) lee las corridas fallidas de este repositorio cada 15 minutos y abre el
+      # aviso en «Procesos Sistema» con ese texto.
       - name: Resultado
-        run: test "${{ steps.revision.outputs.codigo }}" = "0"
+        env:
+          CODIGO: ${{ steps.revision.outputs.codigo }}
+        run: |
+          if [ "$CODIGO" = "0" ]; then exit 0; fi
+          if [ "$CODIGO" = "1" ]; then
+            TITULO='REGfly: el contenido del sitio no coincide con lo publicado'
+            LISTA=$(grep -v '^[[:space:]]*$' informe.md | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          else
+            TITULO='REGfly: la revisión de contenido no pudo leer lo publicado en producción'
+            LISTA='El sitio no logró leer la lista de cobertura de producción; la revisión no se hizo.'
+          fi
+          echo "::error title=$TITULO::$TITULO%0A$LISTA"
+          exit 1
