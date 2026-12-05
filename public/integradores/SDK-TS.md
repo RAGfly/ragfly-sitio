@@ -1,6 +1,6 @@
 # RAGfly TypeScript/JavaScript SDK
 
-`@ragfly/sdk` 1.0.0 is the official TypeScript/JavaScript SDK of RAGfly
+`@ragfly/sdk` 1.0.1 is the official TypeScript/JavaScript SDK of RAGfly
 (RAG service). It speaks only the English REST `/v1` contract: each method calls
 one `/v1` route, and three generic methods run any operation of the RAGfly app
 that your key can run. It mirrors the [Python SDK](SDK.md) method for method,
@@ -25,8 +25,8 @@ No runtime dependencies: the SDK uses the native `fetch`, so it runs on Node 18+
 browsers, Vercel Edge and Cloudflare Workers. The package is ESM only (`import`,
 not `require`).
 
-It exports `RAGfly`, `RAGflyError`, `CLIENT_HEADER` and `VERSION` (`"1.0.0"`),
-plus the types `RAGflyOptions`, `SearchResult`, `Document`, `Chunk`,
+It exports `RAGfly`, `RAGflyError`, `CLIENT_HEADER` and `VERSION` (`"1.0.1"`),
+plus the types `RAGflyOptions`, `Destination`, `SearchResult`, `Document`, `Chunk`,
 `AskResponse`, `AgentContext`, `AgentLayer`, `AgentTool`, `FunctionProfile`,
 `OperationKind`, `OperationSummary`, `OperationDetail`, `OperationResult` and
 `Json`.
@@ -328,6 +328,7 @@ interface Chunk {
   text: string;
   page?: number | null;
   extra: Json;
+  openUrl?: string | null;
 }
 
 interface Document {
@@ -341,6 +342,7 @@ interface Document {
   rerankScore?: number | null;
   fs?: Json | null;
   chunks: Chunk[];
+  extra: Json;
 }
 
 interface SearchResult {
@@ -349,6 +351,8 @@ interface SearchResult {
   totalChunks: number;
   durationMs?: number | null;
   documents: Document[];
+  answeringGuideReminder?: string | null;
+  extra: Json;
 }
 
 interface AskResponse {
@@ -411,16 +415,41 @@ interface OperationResult {
 |---|---|
 | `Chunk.page` | Page number, `null` when the source has no pages |
 | `Chunk.extra` | `similarity` (this chunk's score) and `chunk_number`, as the API sends them |
+| `Chunk.openUrl` | Opens the original at this chunk (web viewer, or the public original with `#page=N`): use it as the citation link |
 | `Document.rrfScore` | The document's hybrid rank |
 | `Document.maxSimilarity` | Best chunk similarity, `null` when no chunk has one |
-| `Document.rerankScore` | `null` in search results, because search does not rerank |
+| `Document.rerankScore` | The reranker's score; `null` only when reranking was not available for that search |
 | `Document.url` | Opens the document in the RAGfly web app (session needed); for a public web source, the source URL |
 | `Document.fs` | How to open the original file, in `fs.how_to_open` (snake_case, as the API sends it) |
+| `Document.extra` | The other fields of the document as the API sends them, such as `validity` and `original_rerank_score` (see below) |
 | `SearchResult.query` | The query you passed, set by the client |
+| `SearchResult.answeringGuideReminder` | On a published corpus: read `getAnsweringGuide()` once and check each draft against these results. `null` on your own documents |
+| `SearchResult.extra` | The other fields of the search response: `destination`, `coverage`, `validity_period` and `candidate_overview` (see below) |
 | `AskResponse.extra` | The other fields of the `/v1/ask` response: `message_id` and `user_message_id` |
 | `AskResponse.status` | `COMPLETED` (`answer` is filled) or `IN_PROGRESS` (`answer` is empty; read it with `getAnswer()`) |
 | `AgentContext.identity` | `user_alias`, `group`, `workspace`, `area`, `active_area`, `effective_area`, `authorized_area_root`, `area_focus_is_explicit`, `profile`; role identifiers are not exposed |
 | `AgentContext.limits` | `max_iterations`, `max_retrieval_calls`, `timeout_seconds` |
+
+When the corpus tracks validity, `document.extra.validity` says whether the
+document applies in the period the query asks about (no date means today;
+`result.extra.validity_period` says which). `NOT_VALID` means it did not apply
+then, with `not_valid_reason` (for example `NO_LONGER_IN_FORCE`): do not present
+it as the rule of that period. With `destination`, `result.extra.coverage` lists
+the areas of the corpus you read and their document counts; if the question is
+about one that is missing, say the corpus does not cover it.
+`result.extra.candidate_overview` summarizes every candidate considered, by
+document type, modified year, language and location, so you can refine with
+`filter` or `locationCode`.
+
+Other `validity` values: `PENDING_PUBLICATION` is a preliminary text (approved,
+not yet published), never the applicable rule; `pending_amendments` on a valid
+document lists such texts that would change it. `SUPERSEDED` is a preliminary
+that was already published (`published_as`) or dropped. `not_valid_reason`
+`NOT_YET_IN_FORCE` means published but starting later: name it as the upcoming
+change with its date. `version_after_period` means the stored wording is newer
+than the period asked about. `superseded_on` marks an earlier version of a
+modified document, replaced by `superseded_by`. A document with no start date on
+record applies from always, and one with no end date applies until today.
 
 The SDK maps search, ask and agent-context fields to camelCase. The nested JSON
 it passes through (`extra`, `fs`, `identity`, `limits`) and the operation types

@@ -1,6 +1,6 @@
 # RAGfly Python SDK
 
-`ragfly` 1.0.0 is the official Python SDK of RAGfly (RAG service). It speaks only
+`ragfly` 1.0.1 is the official Python SDK of RAGfly (RAG service). It speaks only
 the English REST `/v1` contract: each method calls one `/v1` route, and three
 generic methods run any operation of the RAGfly app that your key can run.
 Methods, parameters, response fields, public catalog codes, enum values,
@@ -24,7 +24,7 @@ Python 3.10 or later. The only dependency is `httpx` (0.27 or later).
 
 The package exports `RAGfly`, `RAGflyError`, `SearchResult`, `AskResponse`,
 `Document`, `Chunk`, `AgentContext` and `AgentLayer`. `ragfly.__version__` is
-`"1.0.0"`.
+`"1.0.1"`.
 
 ## Quick start
 
@@ -321,6 +321,7 @@ class Chunk:
     text: str
     page: Optional[int] = None
     extra: dict = field(default_factory=dict)
+    open_url: Optional[str] = None
 
 @dataclass
 class Document:
@@ -334,6 +335,7 @@ class Document:
     rerank_score: Optional[float] = None
     fs: Optional[dict] = None
     chunks: list[Chunk] = field(default_factory=list)
+    extra: dict = field(default_factory=dict)
 
 @dataclass
 class SearchResult:
@@ -342,6 +344,8 @@ class SearchResult:
     total_chunks: int
     duration_ms: Optional[float]
     documents: list[Document]
+    answering_guide_reminder: Optional[str] = None
+    extra: dict = field(default_factory=dict)
 
 @dataclass
 class AskResponse:
@@ -371,17 +375,42 @@ class AgentContext:
 |---|---|
 | `Chunk.page` | Page number, `None` when the source has no pages |
 | `Chunk.extra` | `similarity` (this chunk's score) and `chunk_number` |
+| `Chunk.open_url` | Opens the original at this chunk (web viewer, or the public original with `#page=N`): use it as the citation link |
 | `Document.rrf_score` | The document's hybrid rank |
 | `Document.max_similarity` | Best chunk similarity, `None` when no chunk has one |
-| `Document.rerank_score` | `None` in search results, because search does not rerank |
+| `Document.rerank_score` | The reranker's score; `None` only when reranking was not available for that search |
 | `Document.url` | Opens the document in the RAGfly web app (session needed); for a public web source, the source URL |
 | `Document.fs` | How to open the original file, in `fs["how_to_open"]` |
+| `Document.extra` | The other fields of the document as the API sends them, such as `validity` and `original_rerank_score` (see below) |
 | `SearchResult.query` | The query you passed, set by the client |
+| `SearchResult.answering_guide_reminder` | On a published corpus: read `get_answering_guide()` once and check each draft against these results. `None` on your own documents |
+| `SearchResult.extra` | The other fields of the search response: `destination`, `coverage`, `validity_period` and `candidate_overview` (see below) |
 | `AskResponse.extra` | The other fields of the `/v1/ask` response: `message_id` and `user_message_id` |
 | `AskResponse.status` | `COMPLETED` (`answer` is filled) or `IN_PROGRESS` (`answer` is empty; read it with `get_answer()`) |
 | `AgentContext.identity` | `user_alias`, `group`, `workspace`, `area`, `active_area`, `effective_area`, `authorized_area_root`, `area_focus_is_explicit`, `profile`; role identifiers are not exposed |
 | `AgentContext.tools` | Tool contracts as the API sends them: `operation`, `public_name`, `input_schema`, `read_only` |
 | `AgentContext.limits` | `max_iterations`, `max_retrieval_calls`, `timeout_seconds` |
+
+When the corpus tracks validity, `document.extra["validity"]` says whether the
+document applies in the period the query asks about (no date means today;
+`result.extra["validity_period"]` says which). `NOT_VALID` means it did not apply
+then, with `not_valid_reason` (for example `NO_LONGER_IN_FORCE`): do not present
+it as the rule of that period. With `destination`, `result.extra["coverage"]`
+lists the areas of the corpus you read and their document counts; if the
+question is about one that is missing, say the corpus does not cover it.
+`result.extra["candidate_overview"]` summarizes every candidate considered, by
+document type, modified year, language and location, so you can refine with
+`filter` or `location_code`.
+
+Other `validity` values: `PENDING_PUBLICATION` is a preliminary text (approved,
+not yet published), never the applicable rule; `pending_amendments` on a valid
+document lists such texts that would change it. `SUPERSEDED` is a preliminary
+that was already published (`published_as`) or dropped. `not_valid_reason`
+`NOT_YET_IN_FORCE` means published but starting later: name it as the upcoming
+change with its date. `version_after_period` means the stored wording is newer
+than the period asked about. `superseded_on` marks an earlier version of a
+modified document, replaced by `superseded_by`. A document with no start date on
+record applies from always, and one with no end date applies until today.
 
 The SDK drops the `schema_version` field of `/v1/agent/context`.
 
