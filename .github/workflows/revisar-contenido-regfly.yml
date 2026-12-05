@@ -54,7 +54,7 @@ jobs:
           if [ "$CODIGO" = "0" ]; then exit 0; fi
           if [ "$CODIGO" = "1" ]; then
             TITULO='REGfly: el contenido del sitio no coincide con lo publicado'
-            LISTA=$(grep -v '^[[:space:]]*$' informe.md | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            LISTA=$(awk '/^## Para saber/{exit} NF' informe.md | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           else
             TITULO='REGfly: la revisión de contenido no pudo leer lo publicado en producción'
             LISTA='El sitio no logró leer la lista de cobertura de producción; la revisión no se hizo.'
