@@ -1,6 +1,6 @@
 # RAGfly Python SDK
 
-`ragfly` 0.5.0 is the official Python SDK of RAGfly (RAG service). It speaks only
+`ragfly` 1.0.0 is the official Python SDK of RAGfly (RAG service). It speaks only
 the English REST `/v1` contract: each method calls one `/v1` route, and three
 generic methods run any operation of the RAGfly app that your key can run.
 Methods, parameters, response fields, public catalog codes, enum values,
@@ -8,6 +8,9 @@ published schemas/defaults, validation details, and API-authored error messages
 use English. Catalog identifiers use their stored English aliases; unmapped
 internal identifiers are never returned. Document content and other
 organization-authored text keep their original language.
+
+1.0.0 is the first stable release: a breaking change to the public methods only
+ships in a new major version.
 
 Source: [github.com/RAGfly/ragfly-python](https://github.com/RAGfly/ragfly-python).
 
@@ -21,7 +24,7 @@ Python 3.10 or later. The only dependency is `httpx` (0.27 or later).
 
 The package exports `RAGfly`, `RAGflyError`, `SearchResult`, `AskResponse`,
 `Document`, `Chunk`, `AgentContext` and `AgentLayer`. `ragfly.__version__` is
-`"0.5.0"`.
+`"1.0.0"`.
 
 ## Quick start
 
@@ -58,8 +61,10 @@ Every request carries `Authorization: Bearer <api_key>` and
 `X-RAGfly-Client: sdk-python`. The client keeps one `httpx.Client` open: use it
 in a `with` block or call `close()`.
 
-`ask()` returns only when the whole answer is ready. If your answers take longer
-than `timeout`, raise it.
+`ask()` waits up to about 25 seconds. A longer answer comes back with
+`status="IN_PROGRESS"`, its `conversation_id` and an empty `answer`: call
+`get_answer(conversation_id)` every few seconds until `status` is `COMPLETED`
+(or `FAILED`). The question is charged once.
 
 ## Public methods
 
@@ -75,7 +80,7 @@ bounds noted under each table and answers `422 VALIDATION_ERROR` outside them.
 |---|---|---|
 | `session()` | `GET /v1/session` | `dict`: includes active workspace/area, effective area and authorized area root; role identifiers are not exposed |
 | `set_active_workspace(workspace_code)` | `POST /v1/session/active-workspace` | Set an authorized workspace; pass `None` to release the focus |
-| `unset_active_workspace()` | `DELETE /v1/session/active-workspace` | Release the workspace focus (same as `set_active_workspace(None)`); needs `ragfly` 0.7.0 or newer |
+| `unset_active_workspace()` | `DELETE /v1/session/active-workspace` | Release the workspace focus (same as `set_active_workspace(None)`) |
 | `set_active_area(area_code)` | `POST /v1/session/active-area` | Set an authorized area; pass `None` to release area focus |
 | `list_areas(*, workspace_code=None, parent_code=None, query=None, limit=50, cursor=None)` | `GET /v1/areas` | Visible areas and next-page cursor |
 | `list_locations(*, workspace_code=None, parent_code=None, query=None, limit=50, cursor=None)` | `GET /v1/locations` | Visible document folders and next-page cursor |
@@ -97,7 +102,7 @@ keys; the SDK uses its key for `/v1` calls and does not mint keys.
 
 | Method | Route | Returns |
 |---|---|---|
-| `search(query, *, limit=10, min_similarity=0.0, workspace_code=None, collection_id=None, location_code=None)` | `POST /v1/documents/search` | [`SearchResult`](#models); `location_code` narrows this request to a visible folder subtree |
+| `search(query, *, limit=10, min_similarity=0.0, workspace_code=None, collection_id=None, location_code=None, destination=None)` | `POST /v1/documents/search` | [`SearchResult`](#models); `location_code` narrows this request to a visible folder subtree; `destination` reads a published corpus (see [Published corpora](#published-corpora)) |
 | `search_filtered(query, *, filter, limit=None, min_similarity=None, workspace_code=None, collection_id=None, location_code=None)` | `POST /v1/documents/search` | [`SearchResult`](#models); `filter` is an object with `document_types`, `attributes` and `characteristics`. Take its codes from `list_document_types()` and `list_characteristics()` |
 
 - Hybrid search: vector and keyword results fused by rank into `rrf_score`. This
@@ -116,6 +121,52 @@ keys; the SDK uses its key for `/v1` calls and does not mint keys.
   session. For a public web source it is the source's own URL.
 - `location` and `fs` say where the original file lives. See
   [REST.md § File locations](REST.md#file-locations-fs).
+- A search stores nothing. To keep its documents, see
+  `save_search_as_collection()` under [Collections](#collections).
+
+### Published corpora
+
+| Method | Route | Returns |
+|---|---|---|
+| `list_destinations()` | `GET /v1/destinations` | `dict`: the published corpora, their regulatory areas, and whether reading them is enabled for your organization |
+| `get_answering_guide(*, module=None, country=None)` | `GET /v1/answering-guide` | `dict`: how to answer from a corpus with your own model after `search` |
+
+- `destination` in `search()` and `ask()` reads a published corpus instead of
+  your own documents, for example
+  `destination={"module": "regulation", "country": "CL"}`. It also takes
+  `workspace_code` and `area_code` to narrow it. Usage and conversations stay in
+  your organization.
+- An `ask` conversation is bound to its destination: continue it only with the
+  same one (`409 CONVERSATION_DESTINATION_MISMATCH` otherwise).
+- `get_answering_guide()` gives the rules of the application that owns the
+  corpus (for example, how to treat dates and validity in regulation), then a
+  check to run on every draft against the search results, with a second search
+  when something is missing. Read it once before your first answer; it comes in
+  the language of your account. `module` is `"regulation"` (with `country`, for
+  example `"CL"`) or `"private"` for your own documents; left out, it is the
+  corpus your searches read by default.
+
+```python
+guide = client.get_answering_guide(module="regulation", country="CL")
+chile = {"module": "regulation", "country": "CL"}
+result = client.search("minimum notice for a shareholders meeting", destination=chile)
+```
+
+### Public URL ingestion
+
+| Method | Route | Returns |
+|---|---|---|
+| `ingest_public_url(url, idempotency_key, *, workspace_code=None, confirm_public_content=False)` | `POST /v1/documents/public-url` | `dict`: `process_code`, `status` (`PENDING`, `IN_PROGRESS`, `COMPLETED` or `ERROR`), `document_code` when known, `idempotent` |
+| `public_url_ingestion_status(process_code)` | `GET /v1/documents/public-url/{process_code}` | `dict`: the same fields, without fetching the URL again |
+
+- `ingest_public_url()` downloads and ingests one HTTPS document that anyone can
+  open without credentials. The indexed copy stays in your organization and
+  workspace. It needs document upload permission, and `workspace_code` must be
+  the active workspace.
+- `idempotency_key` travels in the `Idempotency-Key` header. Repeating a key
+  returns the same ingestion (`idempotent: True`). The URL is not refreshed
+  automatically: send a new key to fetch it again.
+- `confirm_public_content` is deprecated and ignored.
 
 ### Collections
 
@@ -127,6 +178,7 @@ keys; the SDK uses its key for `/v1` calls and does not mint keys.
 | `save_collection(collection_id)` | `POST /v1/collections/{collection_id}/save` | `dict`: the collection |
 | `compose_collections(operation, collection_id_a, collection_id_b, *, name="", collection_type="TEMPORARY")` | `POST /v1/collections/compose` | `dict`: the new collection |
 | `read_collection(collection_id, *, resolution="manifest", query="", limit=50)` | `POST /v1/collections/{collection_id}/read` | `dict`: `resolution`, `total`, `items` |
+| `save_search_as_collection(query, *, max_documents=None, name=None, collection_type=None, collection_id=None, filter=None, location_code=None)` | `POST /v1/collections/from-search` | `dict`: the new collection, or `created: False` when the search had no candidates |
 
 `refresh_collection` re-materializes a collection and `save_collection` turns a `TEMPORARY`
 collection into a `SAVED` one. In `compose_collections`, `operation` is `union`, `intersection`,
@@ -135,6 +187,15 @@ In `read_collection`, `resolution` is `count`, `manifest`, `chunks` or `text`, a
 `chunks` needs a `query`. Other values answer `400 INVALID_REQUEST`. Bounds:
 `limit` 1–200 in `list_collections`, `document_limit` 1–200, `limit` 1–500 in
 `read_collection`.
+
+`save_search_as_collection()` runs the search again and keeps its candidate
+documents as a new collection of the active workspace; call it only when the
+person wants to keep that set. Only documents you can see are saved. The
+collection is a snapshot with no criterion, so `refresh_collection()` does not
+apply to it. `max_documents` goes from 1 to 200 (server default 100), `name`
+defaults to the query, and `collection_type` is `SAVED` (default) or
+`TEMPORARY`. `collection_id`, `filter` and `location_code` narrow the search as
+in `search_filtered()`.
 
 ### Queue and runs
 
@@ -169,13 +230,14 @@ neither is given).
 
 | Method | Route | Returns |
 |---|---|---|
-| `ask(question, *, conversation_id=None, function_code="CHAT-USER", location_code=None, mode=None)` | `POST /v1/ask` | [`AskResponse`](#models); `location_code` narrows only this request. `mode="help"` answers questions about RAGfly itself (how to use or integrate it) with no links to web screens; it does not search your documents |
+| `ask(question, *, conversation_id=None, function_code="CHAT-USER", location_code=None, mode=None, destination=None)` | `POST /v1/ask` | [`AskResponse`](#models); `location_code` narrows only this request; `destination` answers from a published corpus. `mode="help"` answers questions about RAGfly itself (how to use or integrate it) with no links to web screens; it does not search your documents |
 | `agent_context(*, function_profile="user_chat")` | `GET /v1/agent/context` | [`AgentContext`](#models) |
 | `run_agent_tool(public_name, arguments, *, function_profile="user_chat")` | `POST /v1/agent/tools/{public_name}` | The tool's JSON result |
 
-- `ask()` retrieves, generates and returns the complete answer. There is no
-  streaming. To continue a conversation, pass the `conversation_id` you got
-  back. `function_code` is the interface function, which sets the
+- `ask()` retrieves and generates the answer. There is no streaming. Its
+  `status` is `COMPLETED`, or `IN_PROGRESS` when the answer takes longer than
+  about 25 seconds: then `answer` is empty and `get_answer()` returns it later.
+  To continue a conversation, pass the `conversation_id` you got back. `function_code` is the interface function, which sets the
   conversation's LLM model; it is used when the call opens a new conversation.
 - `function_profile` is `user_chat` or `support_chat`.
 - `run_agent_tool()` runs one of the tools that `agent_context()` lists.
@@ -203,6 +265,7 @@ matter: [REST.md § Set up your organization first](REST.md#set-up-your-organiza
 |---|---|---|
 | `get_usage()` | `GET /v1/usage` | `dict`: the plan (`plan_code`, `period_start`, `period_end`, …) and `quotas` |
 | `list_conversations(*, function_code=None, limit=50)` | `GET /v1/conversations` | `dict`: `conversations`, `total` |
+| `get_answer(conversation_id)` | `GET /v1/conversations/{conversation_id}/answer` | `dict`: the answer to the last question; `status` is `COMPLETED` (with `answer`), `IN_PROGRESS`, `FAILED` or `NO_QUESTION`. Reading it uses no quota |
 | `delete_conversation(conversation_id)` | `DELETE /v1/conversations/{conversation_id}` | `dict`: `deleted`, `conversation_id` |
 | `list_processes(*, status=None, process_type=None, category=None, mine=None, only_open=None, limit=20, page=1)` | `GET /v1/processes` | `dict`: `processes`, `total`, `page`, `limit` |
 | `get_process(process_code)` | `GET /v1/processes/{process_code}` | `dict`: the process |
@@ -285,6 +348,7 @@ class AskResponse:
     answer: str
     conversation_id: Optional[int]
     extra: dict = field(default_factory=dict)
+    status: str = "COMPLETED"
 
 @dataclass
 class AgentLayer:
@@ -314,6 +378,7 @@ class AgentContext:
 | `Document.fs` | How to open the original file, in `fs["how_to_open"]` |
 | `SearchResult.query` | The query you passed, set by the client |
 | `AskResponse.extra` | The other fields of the `/v1/ask` response: `message_id` and `user_message_id` |
+| `AskResponse.status` | `COMPLETED` (`answer` is filled) or `IN_PROGRESS` (`answer` is empty; read it with `get_answer()`) |
 | `AgentContext.identity` | `user_alias`, `group`, `workspace`, `area`, `active_area`, `effective_area`, `authorized_area_root`, `area_focus_is_explicit`, `profile`; role identifiers are not exposed |
 | `AgentContext.tools` | Tool contracts as the API sends them: `operation`, `public_name`, `input_schema`, `read_only` |
 | `AgentContext.limits` | `max_iterations`, `max_retrieval_calls`, `timeout_seconds` |
@@ -348,12 +413,12 @@ echoing the request's `X-Request-Id` header, and the SDK does not send one.
 
 | HTTP status | `code` |
 |---|---|
-| 400 | `INVALID_REQUEST`; `INVALID_CONTEXT` when an active workspace or `workspace_code` is required |
+| 400 | `INVALID_REQUEST`; `INVALID_CONTEXT` when an active workspace or `workspace_code` is required; `INVALID_DESTINATION` when `destination` is malformed |
 | 401 | `UNAUTHORIZED` |
 | 402 | `QUOTA_EXCEEDED`: the plan quota for the operation is used up |
-| 403 | `FORBIDDEN` |
-| 404 | `NOT_FOUND` |
-| 409 | `CONFLICT`; `CONTEXT_CONFLICT` when a saved area scope no longer matches current permissions |
+| 403 | `FORBIDDEN`; `PUBLIC_READ_DISABLED` when reading that published corpus is not enabled for your organization |
+| 404 | `NOT_FOUND`; `DESTINATION_NOT_FOUND` when no published corpus matches `destination` |
+| 409 | `CONFLICT`; `CONTEXT_CONFLICT` when a saved area scope no longer matches current permissions; `CONVERSATION_DESTINATION_MISMATCH` when a conversation continues with another destination |
 | 422 | `VALIDATION_ERROR` |
 | 429 | `RATE_LIMITED` |
 | 500, and any status not listed | `INTERNAL_ERROR` |
