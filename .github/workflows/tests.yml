@@ -1,0 +1,24 @@
+# Pruebas del sitio en cada PR y en cada push a main. Vercel solo construye:
+# sin este flujo, una prueba en rojo no la veía nadie (pendiente TEST 508780).
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Las pruebas solo usan módulos de Node y archivos del repo (importan .ts
+      # directo, por eso Node 24): no hace falta instalar dependencias.
+      - run: npm test
