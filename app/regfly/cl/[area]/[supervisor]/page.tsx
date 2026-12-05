@@ -2,7 +2,8 @@ import { textoRegfly, areasRegfly } from "../../../../../content/regfly-i18n";im
 import { headers } from 'next/headers';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { AREAS, AVISO_LEGAL, getArea, getSupervisor } from '../../../../../content/regfly-areas';
+import { AREAS, AVISO_LEGAL } from '../../../../../content/regfly-areas';
+import { areasVigentes } from '../../../../../lib/areas-regfly';
 import { Cabecera, EstadoChip, Pie } from '../../../../../components/regfly/Marco';
 import { ListaEspera } from '../../../../../components/regfly/ListaEspera';
 import { esHostRegfly, URL_REGISTRO_REGFLY } from '../../../../../lib/host';
@@ -10,14 +11,15 @@ import '../../../regfly.css';
 
 type Props = {params: Promise<{area: string;supervisor: string;}>;};
 
-export const dynamicParams = false;
+// Un organismo recién publicado en producción existe aunque no esté escrito a mano.
+export const dynamicParams = true;
 export const generateStaticParams = () =>
 AREAS.flatMap((a) => a.supervisores.map((s) => ({ area: a.slug, supervisor: s.slug })));
 
 async function cargar(params: Props['params']) {
   const { area: areaSlug, supervisor: supSlug } = await params;
-  const area = getArea(areaSlug);
-  const sup = area ? getSupervisor(area, supSlug) : undefined;
+  const area = (await areasVigentes()).find((a) => a.slug === areaSlug);
+  const sup = area?.supervisores.find((s) => s.slug === supSlug);
   return area && sup ? { area, sup } : null;
 }
 

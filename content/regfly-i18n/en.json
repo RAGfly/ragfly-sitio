@@ -24,7 +24,6 @@
   "Antes de contestar, REGfly comprueba que el corpus acredita la respuesta. Si tu pregunta queda fuera de la cobertura o no hay respaldo, te lo dice. Prefiere abstenerse a inventar.": "Before answering, REGfly verifies that the corpus supports the answer. If your question is outside coverage or there is no support, it tells you. It prefers to abstain rather than invent.",
   "Cobertura": "Coverage",
   "Lo que cubrimos, con su estado real.": "What we cover, with its real status.",
-  "Marcamos como Disponible solo lo que ya pasó nuestra evaluación. En evaluación significa que el material está cargado y lo estamos midiendo antes de abrirlo.": "We mark as Available only what has already passed our evaluation. Under evaluation means the material is loaded and we are measuring it before opening it.",
   "Con tus documentos": "With your documents",
   "Cruza la normativa con tus propios documentos.": "Cross-reference the regulation with your own documents.",
   "REGfly funciona junto a": "REGfly works together with",
@@ -132,7 +131,6 @@
   "¿Qué normas entran a continuación?": "Which regulations come next?",
   "Primero la normativa y las instrucciones de cada regulador. En una segunda fase se suman dictámenes, oficios, sanciones y sentencias.": "First the regulations and instructions of each regulator. In a second phase, rulings, official letters, sanctions and judgments are added.",
   "Disponible": "Available",
-  "En evaluación": "Under evaluation",
   "Próximamente": "Coming soon",
   "Impuestos, aduanas y cobranza: la ley y las instrucciones de cada servicio.": "Taxes, customs and collection: the law and the instructions of each service.",
   "¿Qué dice la ley y qué instruye el SII sobre este impuesto?": "What does the law say and what does the SII instruct about this tax?",
@@ -208,5 +206,15 @@
   "entre otros": "among others",
   "No pudimos cargar la lista en este momento. Vuelve a intentarlo en unos minutos.": "We could not load the list right now. Please try again in a few minutes.",
   "Ver el estado de cada área": "See the status of each area",
-  "Ver todo lo que hoy se puede consultar": "See everything you can query today"
+  "Ver todo lo que hoy se puede consultar": "See everything you can query today",
+  "Normativa y documentos oficiales de este organismo.": "Regulations and official documents from this agency.",
+  "Normativa y documentos oficiales de los organismos de esta área.": "Regulations and official documents from the agencies in this area.",
+  "Medio Ambiente": "Environment",
+  "Evaluación ambiental, permisos sectoriales y fiscalización: lo que publican los organismos con competencia ambiental.": "Environmental assessment, sector permits, and enforcement: what the agencies with environmental authority publish.",
+  "¿Qué exige el Servicio de Evaluación Ambiental para ingresar un proyecto a evaluación?": "What does the Servicio de Evaluación Ambiental require to submit a project for assessment?",
+  "¿Qué instruye la Superintendencia del Medio Ambiente sobre este reporte?": "What does the Superintendencia del Medio Ambiente instruct about this report?",
+  "¿Qué permiso sectorial pide este organismo y con qué requisitos?": "Which sector permit does this agency require, and with what conditions?",
+  "Disponible es lo que hoy puedes consultar. Próximamente es lo que estamos por cargar.": "Available is what you can query today. Coming soon is what we are about to load.",
+  "ver todos": "see all",
+  "Compras públicas": "Public procurement"
 }

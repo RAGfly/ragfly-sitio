@@ -1,23 +1,23 @@
 /**
- * Cobertura de REGfly Chile por área y regulador: alimenta la sección Cobertura de la
- * portada y las páginas indexables /cl/[area] y /cl/[area]/[supervisor].
+ * Lo escrito a mano de la cobertura de REGfly Chile: texto descriptivo y preguntas de cada
+ * área y organismo. QUÉ está disponible NO se escribe aquí: sale de lo publicado en producción
+ * (lib/areas-regfly.ts → GET /regu/cobertura-publica). Las páginas leen `areasVigentes()`.
  *
- * Reglas (admin/estrategia/ARQUITECTURA-DE-MARCA.md):
- *  - «Disponible» solo para lo que PASÓ la evaluación del área. Hoy no hay ninguna: no se
- *    marca Disponible por tener documentos cargados.
- *  - Se nombra lo cargado y abierto, nunca «toda la regulación».
+ * Reglas (usuario, 2026-12-05; antes regía «Disponible solo tras la evaluación del área»):
+ *  - «Disponible» = hoy se puede consultar. «Próximamente» = en el alcance, aún sin documentos.
+ *  - `estado` aquí es solo el respaldo que se muestra si no se pudo leer producción; la
+ *    revisión diaria (scripts/revisar-contenido-regfly.mjs) avisa si quedó distinto de la realidad.
+ *  - Un área u organismo publicado que no esté en esta lista aparece igual, con frase genérica.
  *  - Sin cifras de documentos ni número de niveles. Sin «a la fecha X».
+ *  - Todo texto nuevo lleva sus cuatro traducciones en content/regfly-i18n/ (lo exige la prueba).
  *
- * Origen: regu-Ragfly/docs/planes/ALCANCE_REGULACION_CHILE.md §2 (13-nov-2026).
- * Estados iniciales (14-nov-2026): el piloto de TEST cubre mercados (CMF) y tributario (SII)
- * → «En evaluación»; el resto → «Próximamente». Confirmar con Regulación antes de cambiarlos.
+ * Procedimiento: regu-Ragfly/docs/operacion/ACTUALIZAR_CONTENIDO_REGFLY.md.
  */
 
-export type Estado = 'disponible' | 'evaluacion' | 'proximamente'
+export type Estado = 'disponible' | 'proximamente'
 
 export const ETIQUETA_ESTADO: Record<Estado, string> = {
   disponible: 'Disponible',
-  evaluacion: 'En evaluación',
   proximamente: 'Próximamente',
 }
 
@@ -34,6 +34,8 @@ export type Supervisor = {
 
 export type Area = {
   slug: string
+  /** Slug del área publicada en producción a la que corresponde (si difiere de `slug`). */
+  workspace?: string
   nombre: string
   estado: Estado
   /** Para quién y qué cubre, en una frase. */
@@ -48,8 +50,9 @@ const NORMA = 'Normas, circulares, resoluciones e instrucciones generales'
 export const AREAS: Area[] = [
   {
     slug: 'tributario',
+    workspace: 'derecho-tributario',
     nombre: 'Derecho tributario',
-    estado: 'evaluacion',
+    estado: 'disponible',
     resumen: 'Impuestos, aduanas y cobranza: la ley y las instrucciones de cada servicio.',
     preguntas: [
       '¿Qué dice la ley y qué instruye el SII sobre este impuesto?',
@@ -61,27 +64,27 @@ export const AREAS: Area[] = [
         slug: 'sii',
         nombre: 'Servicio de Impuestos Internos',
         sigla: 'SII',
-        estado: 'evaluacion',
+        estado: 'disponible',
         trae: `${NORMA} del SII, con sus preguntas frecuentes.`,
       },
       {
         slug: 'aduanas',
         nombre: 'Servicio Nacional de Aduanas',
         sigla: 'Aduanas',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de Aduanas.`,
       },
       {
         slug: 'tesoreria',
         nombre: 'Tesorería General de la República',
         sigla: 'TGR',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de Tesorería.`,
       },
       {
         slug: 'tribunales-tributarios-aduaneros',
         nombre: 'Tribunales Tributarios y Aduaneros',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: 'Sentencias de los Tribunales Tributarios y Aduaneros.',
         segundaFase: true,
       },
@@ -89,8 +92,9 @@ export const AREAS: Area[] = [
   },
   {
     slug: 'trabajo-seguridad-social',
+    workspace: 'trabajo-y-seguridad-social',
     nombre: 'Trabajo y seguridad social',
-    estado: 'proximamente',
+    estado: 'disponible',
     resumen: 'Relaciones laborales, previsión, salud y licencias: la ley y lo que instruye cada superintendencia.',
     preguntas: [
       '¿Qué exige el Código del Trabajo y qué precisa la Dirección del Trabajo?',
@@ -102,34 +106,35 @@ export const AREAS: Area[] = [
         slug: 'direccion-del-trabajo',
         nombre: 'Dirección del Trabajo',
         sigla: 'DT',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de la Dirección del Trabajo.`,
       },
       {
         slug: 'suseso',
         nombre: 'Superintendencia de Seguridad Social',
         sigla: 'SUSESO',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de SUSESO.`,
       },
       {
         slug: 'superintendencia-de-pensiones',
         nombre: 'Superintendencia de Pensiones',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de la Superintendencia de Pensiones.`,
       },
       {
         slug: 'superintendencia-de-salud',
         nombre: 'Superintendencia de Salud',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de la Superintendencia de Salud, incluidas las de licencias médicas y cotizaciones.`,
       },
     ],
   },
   {
     slug: 'empresa-mercados-consumo',
+    workspace: 'empresa-mercados-y-consumo',
     nombre: 'Empresa, mercados y consumo',
-    estado: 'evaluacion',
+    estado: 'disponible',
     resumen: 'Mercado de valores, libre competencia, consumo, ciberseguridad y prevención de lavado de activos.',
     preguntas: [
       '¿Qué obligaciones fija la ley y qué norma de carácter general las precisa?',
@@ -141,28 +146,28 @@ export const AREAS: Area[] = [
         slug: 'cmf',
         nombre: 'Comisión para el Mercado Financiero',
         sigla: 'CMF',
-        estado: 'evaluacion',
+        estado: 'disponible',
         trae: `${NORMA} de la CMF.`,
       },
       {
         slug: 'sernac',
         nombre: 'Servicio Nacional del Consumidor',
         sigla: 'SERNAC',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} del SERNAC.`,
       },
       {
         slug: 'fne',
         nombre: 'Fiscalía Nacional Económica',
         sigla: 'FNE',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de la Fiscalía Nacional Económica, como guías y directrices.`,
       },
       {
         slug: 'tdlc',
         nombre: 'Tribunal de Defensa de la Libre Competencia',
         sigla: 'TDLC',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: 'Sentencias y resoluciones del Tribunal de Defensa de la Libre Competencia.',
         segundaFase: true,
       },
@@ -170,14 +175,14 @@ export const AREAS: Area[] = [
         slug: 'agencia-nacional-de-ciberseguridad',
         nombre: 'Agencia Nacional de Ciberseguridad',
         sigla: 'ANCI',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de la Agencia Nacional de Ciberseguridad.`,
       },
       {
         slug: 'uaf',
         nombre: 'Unidad de Análisis Financiero',
         sigla: 'UAF',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: `${NORMA} de la UAF sobre prevención de lavado de activos.`,
       },
     ],
@@ -185,7 +190,7 @@ export const AREAS: Area[] = [
   {
     slug: 'legislacion',
     nombre: 'Legislación',
-    estado: 'proximamente',
+    estado: 'disponible',
     resumen: 'Las leyes que citan los reguladores, con su texto actualizado: la base que ordena todo lo demás.',
     preguntas: [
       '¿Qué dice el artículo de la ley que cita la circular?',
@@ -195,7 +200,7 @@ export const AREAS: Area[] = [
       {
         slug: 'ley-chile',
         nombre: 'Ley Chile (legislación citada por los reguladores)',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: 'Leyes, decretos con fuerza de ley y decretos ley que cada regulador lista como su legislación, con el texto actualizado.',
       },
     ],
@@ -203,7 +208,7 @@ export const AREAS: Area[] = [
   {
     slug: 'compras-publicas',
     nombre: 'Compras públicas, desde el proveedor',
-    estado: 'proximamente',
+    estado: 'disponible',
     resumen: 'Lo que necesita una empresa que le vende al Estado.',
     preguntas: [
       '¿Qué exige la ley de compras públicas a un proveedor?',
@@ -213,17 +218,30 @@ export const AREAS: Area[] = [
       {
         slug: 'chilecompra',
         nombre: 'ChileCompra',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: 'Normas y directivas de ChileCompra desde el lado del proveedor.',
       },
       {
         slug: 'tribunal-de-contratacion-publica',
         nombre: 'Tribunal de Contratación Pública',
-        estado: 'proximamente',
+        estado: 'disponible',
         trae: 'Sentencias del Tribunal de Contratación Pública.',
         segundaFase: true,
       },
     ],
+  },
+  {
+    slug: 'medio-ambiente',
+    nombre: 'Medio Ambiente',
+    estado: 'disponible',
+    resumen: 'Evaluación ambiental, permisos sectoriales y fiscalización: lo que publican los organismos con competencia ambiental.',
+    preguntas: [
+      '¿Qué exige el Servicio de Evaluación Ambiental para ingresar un proyecto a evaluación?',
+      '¿Qué instruye la Superintendencia del Medio Ambiente sobre este reporte?',
+      '¿Qué permiso sectorial pide este organismo y con qué requisitos?',
+    ],
+    // Sus organismos salen de lo publicado en producción (son decenas): no se listan a mano.
+    supervisores: [],
   },
 ]
 

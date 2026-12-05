@@ -1,0 +1,48 @@
+# Revisión diaria: ¿el sitio de REGfly dice lo mismo que lo publicado en producción?
+# Si falta algo (área sin texto, texto sin traducción, respaldo desactualizado) deja un
+# issue con la lista exacta, o actualiza el que ya esté abierto. Cuando vuelve a coincidir,
+# lo cierra. Procedimiento: regu-Ragfly/docs/operacion/ACTUALIZAR_CONTENIDO_REGFLY.md.
+name: revisar-contenido-regfly
+
+on:
+  schedule:
+    - cron: '30 11 * * *'   # 08:30 de Chile, después del inventario y la carga diaria
+  workflow_dispatch:
+  pull_request:
+    paths: ['content/regfly-areas.ts', 'content/regfly-i18n/**', 'lib/areas-regfly*.ts', 'scripts/revisar-contenido-regfly.mjs']
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: revision
+        run: |
+          set +e
+          node scripts/revisar-contenido-regfly.mjs > informe.md 2>/dev/null
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+          cat informe.md
+      - name: Dejar o cerrar el aviso
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODIGO: ${{ steps.revision.outputs.codigo }}
+        run: |
+          TITULO='REGfly: el contenido del sitio no coincide con lo publicado'
+          ABIERTO=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number')
+          if [ "$CODIGO" = "1" ]; then
+            if [ -n "$ABIERTO" ]; then gh issue edit "$ABIERTO" --repo "$GITHUB_REPOSITORY" --body-file informe.md
+            else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITULO" --body-file informe.md; fi
+          elif [ "$CODIGO" = "0" ] && [ -n "$ABIERTO" ]; then
+            gh issue close "$ABIERTO" --repo "$GITHUB_REPOSITORY" --comment 'El contenido volvió a coincidir con lo publicado.'
+          fi
+      - name: Resultado
+        run: test "${{ steps.revision.outputs.codigo }}" = "0"

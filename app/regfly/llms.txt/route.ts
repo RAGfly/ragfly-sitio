@@ -17,7 +17,7 @@ REGfly es el módulo de regulación de RAGfly. Se consulta por chat, MCP, REST, 
 - Cita primero la norma superior cuando hay conflicto entre normas.
 - Cada documento guarda fuente oficial, fecha de vigencia y fecha de término; lo derogado se marca.
 - Si la respuesta no está respaldada, o la pregunta queda fuera de cobertura, se abstiene.
-- La cobertura se nombra por área y regulador, con estado: Disponible, En evaluación o Próximamente.
+- La cobertura se nombra por área y regulador, con estado: Disponible (hoy se puede consultar) o Próximamente. La lista vigente está en ${URL_REGFLY}/cl/cobertura.
 
 Aviso: información normativa con su fuente; no constituye asesoría legal.
 

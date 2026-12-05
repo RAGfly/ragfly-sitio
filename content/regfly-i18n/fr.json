@@ -24,7 +24,6 @@
   "Antes de contestar, REGfly comprueba que el corpus acredita la respuesta. Si tu pregunta queda fuera de la cobertura o no hay respaldo, te lo dice. Prefiere abstenerse a inventar.": "Avant de répondre, REGfly vérifie que le corpus justifie la réponse. Si ta question dépasse la couverture ou s'il n'y a pas de soutien, il te le dit. Il préfère s'abstenir que d'inventer.",
   "Cobertura": "Couverture",
   "Lo que cubrimos, con su estado real.": "Ce que nous couvrons, avec son état réel.",
-  "Marcamos como Disponible solo lo que ya pasó nuestra evaluación. En evaluación significa que el material está cargado y lo estamos midiendo antes de abrirlo.": "Nous marquons comme Disponible uniquement ce qui a déjà passé notre évaluation. En évaluation signifie que le matériel est chargé et que nous le mesurons avant de l'ouvrir.",
   "Con tus documentos": "Avec tes documents",
   "Cruza la normativa con tus propios documentos.": "Croise la réglementation avec tes propres documents.",
   "REGfly funciona junto a": "REGfly fonctionne avec",
@@ -132,7 +131,6 @@
   "¿Qué normas entran a continuación?": "Quelles normes suivent ensuite ?",
   "Primero la normativa y las instrucciones de cada regulador. En una segunda fase se suman dictámenes, oficios, sanciones y sentencias.": "D’abord la réglementation et les instructions de chaque régulateur. Dans une seconde phase, s’ajoutent avis, circulaires, sanctions et jugements.",
   "Disponible": "Disponible",
-  "En evaluación": "En évaluation",
   "Próximamente": "Bientôt disponible",
   "Impuestos, aduanas y cobranza: la ley y las instrucciones de cada servicio.": "Impôts, douanes et recouvrement : la loi et les instructions de chaque service.",
   "¿Qué dice la ley y qué instruye el SII sobre este impuesto?": "Que dit la loi et que prescrit le SII sur cet impôt ?",
@@ -208,5 +206,15 @@
   "entre otros": "entre autres",
   "No pudimos cargar la lista en este momento. Vuelve a intentarlo en unos minutos.": "Impossible de charger la liste pour le moment. Réessayez dans quelques minutes.",
   "Ver el estado de cada área": "Voir l’état de chaque domaine",
-  "Ver todo lo que hoy se puede consultar": "Voir tout ce qui peut être consulté aujourd’hui"
+  "Ver todo lo que hoy se puede consultar": "Voir tout ce qui peut être consulté aujourd’hui",
+  "Normativa y documentos oficiales de este organismo.": "Réglementation et documents officiels de cet organisme.",
+  "Normativa y documentos oficiales de los organismos de esta área.": "Réglementation et documents officiels des organismes de ce domaine.",
+  "Medio Ambiente": "Environnement",
+  "Evaluación ambiental, permisos sectoriales y fiscalización: lo que publican los organismos con competencia ambiental.": "Évaluation environnementale, autorisations sectorielles et contrôle : ce que publient les organismes compétents en matière d'environnement.",
+  "¿Qué exige el Servicio de Evaluación Ambiental para ingresar un proyecto a evaluación?": "Qu'exige le Servicio de Evaluación Ambiental pour soumettre un projet à évaluation ?",
+  "¿Qué instruye la Superintendencia del Medio Ambiente sobre este reporte?": "Que prescrit la Superintendencia del Medio Ambiente au sujet de ce rapport ?",
+  "¿Qué permiso sectorial pide este organismo y con qué requisitos?": "Quelle autorisation sectorielle cet organisme exige-t-il et à quelles conditions ?",
+  "Disponible es lo que hoy puedes consultar. Próximamente es lo que estamos por cargar.": "Disponible désigne ce que vous pouvez consulter aujourd'hui. Prochainement, ce que nous sommes sur le point de charger.",
+  "ver todos": "voir tous",
+  "Compras públicas": "Marchés publics"
 }

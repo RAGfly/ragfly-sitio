@@ -1,7 +1,7 @@
 import { textoRegfly, datosRegfly, areasRegfly } from "../../content/regfly-i18n";import { useLocale } from "next-intl";import Image from 'next/image';
 import Link from 'next/link';
 import { FAQ, MARCA, POR_QUE_NO_BASTA, SUPERFICIES, VIGENTE } from '../../content/regfly';
-import { AREAS } from '../../content/regfly-areas';
+import type { Area } from '../../content/regfly-areas';
 import { URL_LOGIN_REGFLY, URL_REGISTRO_REGFLY } from '../../lib/host';
 import { BlurIn } from '../sections/shared';
 import { ChatAnimado } from './ChatAnimado';
@@ -148,7 +148,10 @@ const jsonLd = (locale: string) => ({
 
 });
 
-export function RegflyLanding() {const regflyLocale = useLocale();
+// `areas` llega ya combinada con lo publicado en producción (lib/areas-regfly.ts).
+const MAX_ORGANISMOS_PORTADA = 6;
+
+export function RegflyLanding({ areas }: {areas: Area[];}) {const regflyLocale = useLocale();
   return (
     <main className="regfly flex flex-col min-h-full">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(regflyLocale)) }} />
@@ -193,19 +196,22 @@ export function RegflyLanding() {const regflyLocale = useLocale();
 
       <Seccion id="cobertura" eyebrow={textoRegfly(regflyLocale, "Cobertura")} titulo={textoRegfly(regflyLocale, "Lo que cubrimos, con su estado real.")}>
         <Escalonado className="flex flex-col gap-3">
-          {areasRegfly(regflyLocale, AREAS).map((a) =>
+          {areasRegfly(regflyLocale, areas).map((a) =>
           <Item key={a.slug} className="rounded-2xl border border-slm-dark/10 bg-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="font-helvetica-neue font-semibold text-lg text-slm-dark">
                   <Link href={`/cl/${a.slug}`} className="hover:text-slm-brand-dark">{a.nombre}</Link>
                 </h3>
                 <p className="text-sm text-slm-gray">
-                  {a.supervisores.map((s, i) =>
+                  {a.supervisores.slice(0, MAX_ORGANISMOS_PORTADA).map((s, i) =>
                 <span key={s.slug}>
                       {i > 0 && ' · '}
                       <Link href={`/cl/${a.slug}/${s.slug}`} className="hover:text-slm-brand-dark underline-offset-4 hover:underline">{s.sigla ?? s.nombre}</Link>
                     </span>
                 )}
+                  {a.supervisores.length > MAX_ORGANISMOS_PORTADA &&
+                <span>{' · '}<Link href={`/cl/${a.slug}`} className="hover:text-slm-brand-dark underline underline-offset-4">{textoRegfly(regflyLocale, "ver todos")}</Link></span>
+                }
                 </p>
               </div>
               <span className="self-start sm:self-auto"><EstadoChip estado={a.estado} /></span>
@@ -213,7 +219,7 @@ export function RegflyLanding() {const regflyLocale = useLocale();
           )}
         </Escalonado>
         <p className="mt-6"><Link href="/cl/cobertura" className="font-medium text-slm-brand-dark underline underline-offset-4 hover:text-slm-dark">{textoRegfly(regflyLocale, "Ver todo lo que hoy se puede consultar")}</Link></p>
-        <p className="mt-6 text-sm text-slm-gray max-w-2xl">{textoRegfly(regflyLocale, "Marcamos como Disponible solo lo que ya pas\xF3 nuestra evaluaci\xF3n. En evaluaci\xF3n significa que el material est\xE1 cargado y lo estamos midiendo antes de abrirlo.")}
+        <p className="mt-6 text-sm text-slm-gray max-w-2xl">{textoRegfly(regflyLocale, "Disponible es lo que hoy puedes consultar. Próximamente es lo que estamos por cargar.")}
 
 
         </p>

@@ -24,7 +24,6 @@
   "Antes de contestar, REGfly comprueba que el corpus acredita la respuesta. Si tu pregunta queda fuera de la cobertura o no hay respaldo, te lo dice. Prefiere abstenerse a inventar.": "Bevor es antwortet, überprüft REGfly, ob der Korpus die Antwort belegt. Wenn deine Frage außerhalb der Abdeckung liegt oder keine Belege vorhanden sind, sagt es dir das. Es zieht es vor, sich zu enthalten, statt zu erfinden.",
   "Cobertura": "Abdeckung",
   "Lo que cubrimos, con su estado real.": "Was wir abdecken, mit seinem tatsächlichen Status.",
-  "Marcamos como Disponible solo lo que ya pasó nuestra evaluación. En evaluación significa que el material está cargado y lo estamos midiendo antes de abrirlo.": "Wir markieren nur als Verfügbar, was unsere Bewertung bereits bestanden hat. In Bewertung bedeutet, dass das Material geladen ist und wir es vor der Freigabe messen.",
   "Con tus documentos": "Mit deinen Dokumenten",
   "Cruza la normativa con tus propios documentos.": "Kreuze die Normen mit deinen eigenen Dokumenten ab.",
   "REGfly funciona junto a": "REGfly funktioniert zusammen mit",
@@ -132,7 +131,6 @@
   "¿Qué normas entran a continuación?": "Welche Vorschriften folgen als Nächstes?",
   "Primero la normativa y las instrucciones de cada regulador. En una segunda fase se suman dictámenes, oficios, sanciones y sentencias.": "Zuerst die Vorschriften und Anweisungen jeder Regulierungsbehörde. In einer zweiten Phase werden Gutachten, Schreiben, Sanktionen und Urteile hinzugefügt.",
   "Disponible": "Verfügbar",
-  "En evaluación": "In Bewertung",
   "Próximamente": "Demnächst",
   "Impuestos, aduanas y cobranza: la ley y las instrucciones de cada servicio.": "Steuern, Zoll und Inkasso: das Gesetz und die Anweisungen jeder Dienststelle.",
   "¿Qué dice la ley y qué instruye el SII sobre este impuesto?": "Was sagt das Gesetz und was weist die SII zu dieser Steuer an?",
@@ -208,5 +206,15 @@
   "entre otros": "unter anderem",
   "No pudimos cargar la lista en este momento. Vuelve a intentarlo en unos minutos.": "Die Liste konnte gerade nicht geladen werden. Bitte versuchen Sie es in einigen Minuten erneut.",
   "Ver el estado de cada área": "Status jedes Bereichs ansehen",
-  "Ver todo lo que hoy se puede consultar": "Alles ansehen, was heute abgefragt werden kann"
+  "Ver todo lo que hoy se puede consultar": "Alles ansehen, was heute abgefragt werden kann",
+  "Normativa y documentos oficiales de este organismo.": "Vorschriften und amtliche Dokumente dieser Behörde.",
+  "Normativa y documentos oficiales de los organismos de esta área.": "Vorschriften und amtliche Dokumente der Behörden dieses Bereichs.",
+  "Medio Ambiente": "Umwelt",
+  "Evaluación ambiental, permisos sectoriales y fiscalización: lo que publican los organismos con competencia ambiental.": "Umweltprüfung, sektorale Genehmigungen und Aufsicht: was die Behörden mit Umweltzuständigkeit veröffentlichen.",
+  "¿Qué exige el Servicio de Evaluación Ambiental para ingresar un proyecto a evaluación?": "Was verlangt der Servicio de Evaluación Ambiental, um ein Projekt zur Prüfung einzureichen?",
+  "¿Qué instruye la Superintendencia del Medio Ambiente sobre este reporte?": "Was schreibt die Superintendencia del Medio Ambiente zu diesem Bericht vor?",
+  "¿Qué permiso sectorial pide este organismo y con qué requisitos?": "Welche sektorale Genehmigung verlangt diese Behörde und unter welchen Voraussetzungen?",
+  "Disponible es lo que hoy puedes consultar. Próximamente es lo que estamos por cargar.": "Verfügbar ist, was Sie heute abfragen können. Demnächst ist, was wir in Kürze laden.",
+  "ver todos": "alle ansehen",
+  "Compras públicas": "Öffentliches Beschaffungswesen"
 }
