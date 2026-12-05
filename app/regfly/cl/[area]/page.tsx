@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AREAS, AVISO_LEGAL } from '../../../../content/regfly-areas';
+import { areasVigentes } from '../../../../lib/areas-regfly';
 import { Cabecera, EstadoChip, Pie } from '../../../../components/regfly/Marco';
 import { ListaEspera } from '../../../../components/regfly/ListaEspera';
 import { esHostRegfly, URL_REGISTRO_REGFLY } from '../../../../lib/host';
@@ -10,13 +11,14 @@ import '../../regfly.css';
 
 type Props = {params: Promise<{area: string;}>;};
 
-export const dynamicParams = false;
+// Un área recién abierta en producción existe aunque no esté escrita a mano: se resuelve al pedirla.
+export const dynamicParams = true;
 export const generateStaticParams = () => AREAS.map((a) => ({ area: a.slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getLocale();
   const areaSlug = (await params).area;
-  const area = areasRegfly(locale, AREAS).find((a) => a.slug === areaSlug);
+  const area = areasRegfly(locale, await areasVigentes()).find((a) => a.slug === areaSlug);
   if (!area) return {};
   return {
     title: `${area.nombre}: ${textoRegfly(locale, "normativa vigente para tu IA")} | REGfly`,
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PaginaArea({ params }: Props) {const regflyLocale = await getLocale();
   if (!esHostRegfly((await headers()).get('host'))) notFound();
   const areaSlug = (await params).area;
-  const area = areasRegfly(regflyLocale, AREAS).find((a) => a.slug === areaSlug);
+  const area = areasRegfly(regflyLocale, await areasVigentes()).find((a) => a.slug === areaSlug);
   if (!area) notFound();
   return (
     <main className="regfly flex flex-col min-h-full">
@@ -46,7 +48,8 @@ export default async function PaginaArea({ params }: Props) {const regflyLocale 
           </div>
           <p className="mt-6 text-lg md:text-xl text-slm-dark/85 leading-relaxed max-w-2xl">{area.resumen}</p>
 
-          <h2 className="mt-14 mb-5 font-helvetica-neue font-medium text-2xl tracking-[-0.02em] text-slm-dark">{textoRegfly(regflyLocale, "Qu\xE9 le puedes preguntar a tu IA")}</h2>
+          {area.preguntas.length > 0 &&
+          <h2 className="mt-14 mb-5 font-helvetica-neue font-medium text-2xl tracking-[-0.02em] text-slm-dark">{textoRegfly(regflyLocale, "Qu\xE9 le puedes preguntar a tu IA")}</h2>}
           <ul className="flex flex-col gap-3">
             {area.preguntas.map((p) =>
             <li key={p} className="border-l-2 border-slm-brand pl-5 text-lg text-slm-dark">{p}</li>

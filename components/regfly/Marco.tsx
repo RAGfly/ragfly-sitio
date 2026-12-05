@@ -11,14 +11,12 @@ export const RAGFLY = 'https://www.ragfly.ai';
 
 const ESTADO_ESTILO: Record<Estado, string> = {
   disponible: 'bg-slm-brand text-white',
-  evaluacion: 'bg-slm-brand-light text-slm-brand-dark',
   proximamente: 'bg-slm-dark/5 text-slm-gray'
 };
 
 export function EstadoChip({ estado }: {estado: Estado;}) {const regflyLocale = useLocale();
   return (
     <span className={`rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap ${ESTADO_ESTILO[estado]}`}>
-      {estado === 'evaluacion' && <span className="rg-pulso" aria-hidden="true" />}
       {textoRegfly(regflyLocale, ETIQUETA_ESTADO[estado])}
     </span>);
 
